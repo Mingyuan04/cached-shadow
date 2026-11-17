@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.csv
+data/*.rda
+data/raw/
+data/df2011_config.json
+.DS_Store
+.venv/
+
