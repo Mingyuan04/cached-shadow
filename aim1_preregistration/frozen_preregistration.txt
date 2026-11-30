@@ -1,0 +1,29 @@
+Summary
+Provide a narrative summary of what is contained in this registration or how it differs from prior registrations. If this project contains documents for a preregistration, please note that here.
+This registration freezes the inclusion list for the preregistered secondary analysis "Cached prediction or cached value?" (https://osf.io/svm78/overview), as specified there under Unit of analysis.
+
+The FKR package (https://doi.org/10.3886/E182668V1) was downloaded on 2026-11-30 12:08 (UTC+8), after the main registration. On 2026-11-30 12:30 (UTC+8), the structure check (aim1/run_aim1.py fkr-structure) read only the design columns listed in structure_manifest.json. The choice columns c and opp_c, and every column derived from them, have not been read.
+
+inclusion_draft.csv is the program's draft; inclusion_frozen.csv is the list after checking each paper against its original description, using design information only. Each change is explained in the reason column. SHA-256 of inclusion_frozen.csv: 28a423073e5f98fdffdbf9496e0fad09edf352700a8ebdaf6ae91d26939ac4a0. Confirmatory sample: 96 sessions (1,506 subjects, 14 papers); pooled analysis only (Dal Bó & Fréchette, 2011): 18 sessions; excluded: 47 sessions; independent length sequences in the confirmatory sample: 75. Sessions clustered by session (Missing data rule 3): none.
+
+Decisions recorded in the list:
+(1) Arechar, Kouchaki & Rand (2018), 14 sessions excluded. In the original design every subject played one block of supergames with delta = 7/8 and one with delta = 1/8, in either order (Sec. 3.1-3.2, Table 2). The FKR file keeps one block per subject, and the design columns cannot show whether it is the first block. The registered rule that only the first block of a session is used therefore cannot be verified, and the sessions are excluded.
+(2) Ghidoni & Suetens (2022): only the simultaneous-move treatments are in the file (3 matching groups of 10 per cell, Table 2). An FKR "session" is a matching group; groups run in the same laboratory session share one sequence of supergame lengths and are therefore one cluster under the registered clustering by length sequence.
+(3) Dal Bó & Fréchette (2019): 15 sessions excluded, 7 as duplicates of Dal Bó & Fréchette (2015) sessions and 8 because they have no unique match in the DBF replication package (26-38 subjects each, with disagreeing supergame lengths), so phase 1 cannot be identified.
+(4) Dal Bó & Fréchette (2015): 18 sessions (300 subjects) excluded because they have no unique match in the DBF replication package, so phase 1 cannot be identified. All 30 matched sessions of this package end exactly at the end of phase 1 in the FKR file; the registered rule is applied nonetheless.
+(5) Fréchette & Yuksel (2017): the file holds the random-termination treatment, matches 1-12 (3 sessions, 50 subjects, as in the paper's Table 3; Dal Bó & Fréchette 2018, Table 3, lists 60). The payoff change from match 13 on is not in the file.
+(6) Duffy & Ochs (2009), session 84, supergame 3: six subjects have 27 rows with a maximum round of 20. This supergame will be dropped under Missing data rule 2; it is 1 of 10 supergames in the session (10%, not above the 10% threshold), so the session is kept.
+
+Departures from the registered inclusion rules: none.
+
+Analysis code. The main registration cites commit bc0692831bab982c24f0446f63ac1a5a6b77b390 (tag aim1-prereg-v1). Before any choice data were read, the code was extended to implement registered steps that it did not yet implement (Missing data rules 1-3, the three H1 robustness checks, the convergence procedure, the direction rule and the registered conclusions), without changing any hypothesis, model, threshold or decision rule: commit 11579a0f7ee5db0250b0c317f42591f6524d609b (tag aim1-postreg-v2). CHANGES_v2.md lists each change with the registered text it implements, and the choices the registered text leaves open.
+
+Clarification of the convergence checks, made before any choice data were read. "Maximum absolute gradient" refers to the projected gradient: a component at an active bound that points out of the parameter space counts as zero. A parameter at a bound is reported but does not by itself fail the convergence check, because several competitors contain the planner as the special case at such a bound (for example a learning rate of 0), so an estimate there can be a legitimate optimum. The other checks and the escalation procedure are unchanged.
+Foreknowledge of data or evidence
+Authors’ limited observation of the data could not influence their analysis decisions. At least some of the data that will be used for this analysis plan has been accessed and observed by the authors. However, the authors certify that they have not sufficiently observed relevant evidence to influence their analysis decisions for this analysis plan and will not do so until after this plan is registered.
+Add supplemental files or additional information
+inclusion_frozen.csv
+inclusion_draft.csv
+structure_manifest.json
+CHANGES_v2.md
+data_access.md

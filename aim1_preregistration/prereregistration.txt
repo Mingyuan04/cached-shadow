@@ -1,0 +1,169 @@
+Study Information
+Research questions
+RQ1. In indefinitely repeated prisoner's dilemmas, what do people carry from one relationship to the next: a prediction of how long relationships last (a cached horizon), or only a record of what cooperation has paid (a cached value)?
+RQ2. Does a learning model that caches the expected length of relationships account for first-round choices better than models that plan with the stated continuation probability or learn only from payoffs?
+RQ3. After a long previous match with a partner who never cooperated, is first-round cooperation in the next match higher? In such matches, extra rounds lengthen a learned horizon but leave the counterfactual payoff advantage of conditional cooperation over Always Defect unchanged, so the two accounts make different predictions.
+
+Hypotheses
+Statistical framework: frequentist; maximum-likelihood estimation. H3 is the only confirmatory test.
+H3 (confirmatory, primary test). In the sessions not analysed in Sheng (submitted), the prediction-cache model (PC) with a constant learning rate fits first-round choices better than each of five competitor models, six specifications in all: the planner; the counterfactual value cache of Mengel et al. (2022); the planner plus a cached value; the initial-round reinforcement model of Fudenberg & Karreskog Rehbinder (2024) (FKR) under two payoff codings (normalized payoffs with mutual cooperation = 1 and mutual defection = 0 per round; raw points divided by the temptation payoff T); and aspiration-based reinforcement. For each competitor specification j, z_j = [(BIC_j − BIC_PC) / 2] / SE_j, where SE_j is the cluster-robust standard error of the summed participant-level log-likelihood difference, with clusters defined by realized length sequences. Support: z_j > 1.645 for every j. Against: z_j < −1.645 for any j. Otherwise: inconclusive. Each comparison is one-sided at the 5% level; because support requires every comparison to pass, no correction for multiple comparisons is applied. All models include a participant random intercept, integrated with 40-node Gauss–Hermite quadrature.
+Rationale: in the data of Dal Bó & Fréchette (2011), the PC fit better than the planner (ΔBIC = 54) and, in an exploratory matched comparison, better than the planner plus a cached value (ΔBIC = 27) (Sheng, submitted). That data set has only 18 sessions, and the FKR model was not fitted to it. The meta-data add about 85 sessions, on which simulations show that this comparison has high power and a low false-positive rate (see Statistical power).
+H1 (estimation, no test). In observations whose previous match was against a partner who never cooperated in any round, we estimate the change in first-round cooperation per extra round of the previous match relative to its expected length, L_prev − 1/(1 − δ). We report the estimate and its 95% CI and compare it with the slope the PC implies on these designs (about 0.25 percentage points per round in simulation). No support or against decision is made; a CI entirely below zero counts as evidence against the PC. Predicted direction: positive under the PC; about zero under the planner, both value caches and the FKR model with normalized payoffs; dependent on the participant's own previous first move under the FKR raw-points model and aspiration learning (see H2).
+Rationale: this is the behavioural signature that separates the accounts (Sheng, submitted: 0.55 percentage points per round, 95% CI [0.18, 0.96]). In simulations of the meta-data, its CI lay entirely above zero in only about 39% of data sets, so it is reported as an estimate and H3 carries the confirmatory conclusion.
+H2 (exploratory). The H1 subset split by the participant's own first-round choice in the previous match. Predicted: positive slopes in both cells under the PC; positive after own cooperation and negative after own defection under the FKR raw-points model; the reverse under aspiration learning with an aspiration above the mutual-defection payoff; about zero in both cells under the other models. Estimates and CIs only (power about 0.2 per cell).
+H4 (exploratory). A PC with a decreasing learning rate, H ← H + (L − H) / (n0 + k), where k is the number of matches already played, compared with the constant-rate PC by the H3 statistic (positive z favours the constant rate). Rationale: Mengel et al. (2022) found that early matches matter at least as much as later ones, which a decreasing rate would capture.
+
+Data Description
+Datasets used
+Primary data set: the participant × round file one_step_ahead_data.csv in the replication package of Fudenberg & Karreskog Rehbinder (2024) (openICPSR, https://doi.org/10.3886/E182668V1). According to its README, it combines the δ > 0 sessions of the Dal Bó & Fréchette (2018) meta-data (12 papers in their Table 3) with five later papers: Arechar, Kouchaki & Rand (2018); Dal Bó & Fréchette (2019); Proto, Rustichini & Sofianos (2019); Honhon & Hyndman (2020); and Ghidoni & Suetens (2022). FKR (2024) report 17 papers, 28 treatments, 161 sessions and 2,612 participants in total. Another passage of the README, and the submitted version of FKR, list four later papers instead, including Aoyagi, Bhaskar & Fréchette (2019) but not Arechar et al. or Ghidoni & Suetens. The papers actually present will be established in the structure check (see Unit of analysis); the inclusion rules cover both cases. In every experiment, participants play a series of indefinitely repeated prisoner's dilemmas (matches) against changing partners, and the data record the choices in every round.
+Auxiliary data set: the replication package of Dal Bó & Fréchette (2019) (openICPSR, https://doi.org/10.3886/E231421V1). Only the design columns of dat_strat_oac.dta are read (treatment, date, session, id, delta, match, round, phase, original). They are used to keep phase 1 of the Dal Bó & Fréchette (2015/2019) sessions (play before any strategy elicitation) and to identify the Dal Bó & Fréchette (2011) sessions (original = 1).
+Subset: first-round choices in every match of the included sessions (see Unit of analysis). The Dal Bó & Fréchette (2011) sessions are excluded from H1 and H3 because they were analysed in Sheng (submitted); they enter only a pooled analysis.
+
+Data availability
+The dataset is publicly available
+
+Data access
+Both packages are public on openICPSR; downloading requires a free account. FKR package: https://doi.org/10.3886/E182668V1. Dal Bó & Fréchette (2019) package: https://doi.org/10.3886/E231421V1. The FKR README states that all data are public; the data of Arechar et al. (2018) and Honhon & Hyndman (2020) reached FKR through correspondence with the authors and are included with permission. We will not redistribute the raw data; our materials contain only code and instructions for obtaining the data.
+
+Data identifiers
+Fudenberg, D., & Karreskog Rehbinder, G. (2023-6-19). Data and code for: Predicting cooperation with learning models [Data set]. openICPSR. https://doi.org/10.3886/E182668V1 Dal Bó, P., & Fréchette, G. R. (2025-5-30). Replication data for: Strategy choice in the infinitely repeated prisoner's dilemma [Data set]. openICPSR. https://doi.org/10.3886/E231421V1 Articles: Fudenberg & Karreskog Rehbinder (2024), https://doi.org/10.1257/mic.20220148; Dal Bó & Fréchette (2018), https://doi.org/10.1257/jel.20160980; Dal Bó & Fréchette (2019), https://doi.org/10.1257/aer.20181480
+
+Access date
+Mingyuan Sheng (sole author; nobody else has accessed these files for this project): •	Dal Bó & Fréchette (2019) package (E231421V1): the full package was first downloaded on 2026-11-29 at 20:36(UTC+8), before this registration. Only the README was opened. No data file was opened, and no code was run on any data file. File names, sizes and SHA-256 checksums are in data_access.md (attached). The data files will be opened only after this registration has been submitted. •	FKR package (E182668V1): only the README was downloaded, on 2026-11-29. An attempt to download the full package failed, and no data file from it has been on the author's computer. The full package will be downloaded after this registration has been submitted; the time and checksums will be added to data_access.md. •	Dal Bó & Fréchette (2011) data (openICPSR, https://doi.org/10.3886/E112401V1), which are part of the meta-data: downloaded on 2026-10-26 and analysed for Sheng (submitted); see Knowledge of Data. A public subset of these data (late matches) had been used earlier to test code, as disclosed in https://osf.io/bqge5.
+
+Data collection procedures
+The data come from the laboratory experiments reported in the papers listed under Datasets used. In each, university students played a series of indefinitely repeated prisoner's dilemmas on computers. After each round, a random draw ended the match or continued it with a fixed probability δ, and participants were re-matched with a new partner after each match. Treatments varied δ and the stage-game payoffs. The experiments differ in the number of matches, payment and other details. In many designs, all pairs in a session faced the same pre-drawn sequence of match lengths (Mengel et al., 2022), and some treatments changed δ within a session. Procedures are described in the original papers and summarized in Dal Bó & Fréchette (2018, Table 3) and in the FKR README. Before freezing the inclusion list, we check each paper against its original description (see Unit of analysis). The participants are convenience samples of university students; we make no claim about representativeness.
+
+Data collection procedures documentation
+data_access.md
+data_exposure.md
+inclusion_table_preliminary.csv
+Codebook
+Before registration we read (1) the FKR README, including its variable tables for one_step_ahead_data.csv and population_play.csv, on 2026-11-29; and (2) the README of the Dal Bó & Fréchette (2019) package, which contains its variable dictionary, on 2026-11-29. From one_step_ahead_data.csv we will read only the design columns (paper, treatment, paper_treat, session, id, inter, round, delta, g, l, r, s, t, p) in stage 1, and the choice columns c and opp_c in stage 2. We will not read the columns derived from choices (for example hist, CC to DD, and the self, opp, reinforce and belief columns).
+
+Codebook documentation
+aim1_code_prereg-v1.zip
+simulations_v2.zip
+Variables
+Manipulated variables
+We manipulate nothing. In the original experiments, the continuation probability δ and the stage-game payoffs (R, T, S, P) varied between treatments. Within a session, realized match lengths were random draws governed by δ; this random variation in experienced length is what H1 and H3 use. Because in many designs all pairs in a session faced the same sequence of lengths, the independent units of this variation are realized length sequences, not participants.
+
+Manipulated variables documentation
+No files selected
+
+Measured variables
+All variables are built from the design columns and from each round's own choice (c) and partner's choice (opp_c). No other variable will be used.
+•	c1: own first-round choice in a match (1 = cooperate, 0 = defect); the outcome in all analyses.
+•	o1: the partner's first-round choice; o_any: whether the partner cooperated in any round of the match.
+•	L: realized match length in rounds; ET = 1/(1 − δ): expected length.
+•	Lrel_prev: L − ET of the previous match; the H1 predictor.
+•	c1_prev, o1_prev, o_any_prev: the same quantities for the previous match.
+•	match_index (1, 2, … within participant) and its logarithm (control).
+•	g = (T − R)/(R − P) and l = (P − S)/(R − P): normalized payoff parameters.
+•	V: total normalized payoff of the match (per round: mutual cooperation 1, cooperating against defection −l, defecting against cooperation 1 + g, mutual defection 0). Vr: total raw points divided by T. Both are inputs of the FKR and aspiration models.
+•	drd = δ − δ_RD, with δ_RD = (g + l)/(1 + g + l): the FKR baseline term.
+•	consecutive: the previous match is the participant's immediately preceding match; rows without it do not enter H1 and H2.
+•	seq_id: realized length sequence. Sessions whose vectors of match lengths are identical, or where one is the start of the other, share a sequence. This is the cluster unit.
+•	For the H1 robustness checks: log(1 + number of matches remaining in the session) and log(1 + number of rounds played before the match).
+•	Identifiers: paper, treatment, session and participant, prefixed so that they are unique across papers.
+Definitions follow the variable dictionary of the analysis code (attached).
+
+Missing data
+These rules were fixed before any choice data were read.
+1.	If a paper's data are missing from the package or cannot be obtained, the remaining data are analysed as planned and the missing sessions are listed. H3 remains confirmatory only if the confirmatory sample has at least 57 sessions; otherwise it is reported as exploratory. his floor, two thirds of the 85 Table 3 sessions not used in Sheng (submitted), was fixed by judgement and was not checked by simulation.
+2.	Matches with missing rounds, or whose length differs across participants of the same session, are dropped whole and listed. If more than 10% of a session's matches have such problems, the whole session is dropped.
+3.	If the length sequences of a paper cannot be identified, its sessions are clustered by session, and this is reported.
+4.	Observations whose previous match is not the participant's immediately preceding match do not enter H1 and H2.
+
+Unit of analysis
+Unit: a participant's first-round choice in a match. Independent units for inference: realized length sequences.
+Inclusion (treatment level): random termination with a fixed continuation probability δ > 0; perfect monitoring; no communication; random re-matching after every match; simultaneous moves; round-by-round data available.
+Exclusion: non-standard termination rules, the strategy method, noisy implementation, fixed partners, one-shot treatments, and computer partners with announced strategies.
+Paper-specific rules:
+•	Treatment or δ changes within a session (Arechar et al., 2018): only matches before the change.
+•	Dal Bó & Fréchette (2015/2019): phase 1 only (play before any strategy elicitation). Sessions are matched to the Dal Bó & Fréchette (2019) package by δ, number of participants and the sequence of realized lengths (at least the first five matches); sessions without a unique match are excluded. A session present both as DBF 2015 and as DBF 2019 is kept once, as the copy with the earlier label year.
+•	Ghidoni & Suetens (2022): simultaneous-move treatments only. Honhon & Hyndman (2020) and Proto et al. (2019): standard prisoner's dilemma treatments only. Aoyagi, Bhaskar & Fréchette (2019), if present: the perfect-monitoring treatment only.
+•	Sessions from different papers with identical design and length sequence are flagged and resolved from the original papers (the same session reported twice, or a shared pre-drawn sequence).
+•	Dal Bó & Fréchette (2011) sessions enter only the pooled analysis.
+•	If the package stores normalized payoffs (R = 1, P = 0), raw payoffs are added from the payoff tables of the original papers.
+Two-stage reading (code: aim1/fkr_package.py). Stage 1 reads only the design columns and writes a draft inclusion list. We check the draft against the original papers using design information only, save it as inclusion_frozen.csv, and post it on OSF with structure_manifest.json as a separate timestamped registration linked to this one. Only then does stage 2 read the choice columns, for the sessions and matches the frozen list keeps.
+Expected sample size. The Dal Bó & Fréchette (2018) part without the 2011 sessions: about 85 sessions, about 1,480 participants and at most about 32,700 first-round choices (from DBF 2018 Table 3, whose match counts may be upper bounds), in between about 25 and 85 independent length sequences. The size of the later papers' part will be reported after the structure check.
+
+Statistical outliers
+Choices are binary, so no observation is excluded as an outlier. Data problems are handled only by the rules under Missing data.
+
+Sampling weights
+Not applicable: these data have no sampling weights, and none are used.
+
+Knowledge of Data
+Prior Publication/Dissemination
+Sheng, M. (submitted). Is the shadow of the future cached as value or as prediction? Learning from relationship length in repeated cooperation. Computational Brain & Behavior. Preregistration: https://osf.io/bqge5. Code: https://github.com/Mingyuan04/cached-shadow.
+This work analysed the full data of Dal Bó & Fréchette (2011) (266 participants, 18 sessions, 13,888 first-round choices), which are part of the meta-data used here. Variables: first-round cooperation; the partner's first-round choice and cooperation in any round; realized and expected match length; δ; payoffs. Models: the planner, a counterfactual value cache, the PC with a constant and with a decreasing learning rate, the planner plus a cached value, and a model with both cached terms. The author has no other publication, preprint or presentation based on these data.
+
+Prior knowledge
+What we know.
+1.	Our own results on Dal Bó & Fréchette (2011) (Sheng, submitted): after partners who never cooperated, each extra round of the previous match was associated with 0.55 percentage points more first-round cooperation (95% CI [0.18, 0.96]). The PC fit better than the planner (ΔBIC = 54) and, in an exploratory matched comparison, better than the planner plus a cached value (ΔBIC = 27).
+2.	Published results on the same meta-data: Dal Bó & Fréchette (2018) report that a longer previous match predicts more first-round cooperation (about 6 percentage points for 15 versus 5 rounds; working-paper version, p. 27). Mengel et al. (2022) show that early match lengths have lasting effects, and fit payoff-based reinforcement models with counterfactual payoffs. Fudenberg & Karreskog Rehbinder (2024) report that their initial-round reinforcement model predicts cooperation well across these experiments. We have also read the cooperation rates in Dal Bó & Fréchette (2018, Table 3).
+3.	Beyond these published results, we have not seen any model fit, or any estimate for the H1 subset, on the meta-data outside Dal Bó & Fréchette (2011).
+4.	Exposure to the packages: on 2026-11-29 the full Dal Bó & Fréchette (2019) package was downloaded, and only its README, which contains the variable dictionary, was opened. Of the FKR package, only the README was downloaded on 2026-11-29. No data file of either package has been opened, and no data value has been seen.
+5.	The analysis code for this study was written and tested only on simulated data. The FKR model was checked against the numerical example in Section IV.B of FKR (2024).
+How this may bias the analysis. The competitor list, the H3 rule and the predicted directions were chosen after seeing the Dal Bó & Fréchette (2011) results, so those sessions are excluded from the confirmatory sample. Because published results already show a length effect in these data, H1 is only an estimate, and the confirmatory conclusion rests on H3.
+
+Analyses
+Statistical models
+All analyses use first-round choices only. Notation for participant i in match m: c (own first-round choice, 1/0), o (the partner's first-round choice), L (realized length), g and l (normalized payoffs), E[T] = 1/(1 − δ) and δ_RD = (g + l)/(1 + g + l). In every model, P(c = 1) = logistic(z + b_i), where b_i ~ N(0, σ²) is a participant random intercept integrated out with 40-node Gauss–Hermite quadrature. Define ΔU(p, H) = p(H − 1 − g) − (1 − p)l, the expected advantage of starting a match with conditional cooperation rather than Always Defect.
+1.	Planner (β, b, κ, p0): z = β·ΔU(p_m, E[T]) + b. Belief that the partner is a conditional cooperator: p_{m+1} = p_m + κ(o_m − p_m), with p_1 = p0.
+2.	Prediction cache, PC (β, b, κ, p0, η): z = β·ΔU(p_m, H_m) + b, with H_{m+1} = H_m + η(L_m − H_m) and H_1 = E[T]; p as in the planner. η = 0 gives the planner.
+3.	Counterfactual value cache (Mengel et al., 2022) (a0, λ, α): z = a0 + λ·D_m, with D_{m+1} = D_m + α·Δ(L_m) + (1 − α)·Δ(E[T]), where Δ(x) = x − 1 − g if the partner cooperated in round 1 and −l otherwise; D_1 = 0.
+4.	Planner plus a cached value (β, b, κ, p0, λ): z = β·ΔU(p_m, E[T]) + b + λ·S_m, with S_{m+1} = S_m + (L_m − E[T]) after partners who cooperated in round 1, S_{m+1} = S_m otherwise, and S_1 = 0.
+5.	FKR initial-round reinforcement with normalized payoffs (α, β, λ): z = α + β(δ − δ_RD) + e_m, with e_{m+1} = e_m + λ(2c_m − 1)V_m and e_1 = 0, where V_m is the total normalized payoff of match m.
+6.	FKR with raw points (α, β, λ): as model 5, with V_m replaced by Vr_m, the total raw points divided by T.
+7.	Aspiration-based reinforcement (α, β, λ, A): as model 5, with e_{m+1} = e_m + λ(2c_m − 1)(V_m − A·L_m).
+Play after round 1 enters only through V and Vr; the likelihood uses first-round choices only. Every model also has σ.
+Bounds: β ∈ [0, 10], b ∈ [−10, 10], κ ∈ [0, 1], p0 ∈ [0.01, 0.99], η ∈ [0, 1], and λ ∈ [0, 2] in model 4; a0 ∈ [−10, 10], λ ∈ [0, 5] and α ∈ [0, 1] in model 3; α ∈ [−10, 10], β ∈ [−20, 20], λ ∈ [0, 5] and A ∈ [−1, 2] in models 5 to 7; σ ∈ [0, 5].
+Estimation: population-level maximum likelihood (L-BFGS-B) from 10 starting values per model: the published estimates, a neutral start and eight random starts. BIC = 2·NLL + k·ln(n), with n the number of first-round choices. H3 uses the statistic under Inference criteria, computed from per-participant marginal log-likelihoods summed within length sequences.
+H1 and H2: linear probability model of c1 on Lrel_prev, controlling for c1_prev (H1 only) and log match_index, with participant fixed effects. Sample: observations whose immediately preceding match was against a partner who never cooperated in any round. CR1 standard errors are clustered by length sequence; the 95% CI uses a t distribution with G − 1 degrees of freedom, where G is the number of sequences. H2 splits this sample by c1_prev.
+Code: aim1/run_aim1.py (steps fit, h3 and h1) in the cached-shadow repository, tag aim1-prereg-v1, commit bc0692831bab982c24f0446f63ac1a5a6b77b390, also attached as a zip file. The code was drafted with an AI assistant (Claude) and tested by the author on simulated data; the author is responsible for it.
+
+Effect size
+H1: the reference value is the slope the PC implies on these designs, a median of about 0.25 percentage points per round in simulations with the parameters estimated in Sheng (submitted), on the DBF 2018 Table 3 design without the 2011 sessions (0.20 on the 2011 design). It is used only for comparison, not as the smallest effect size of interest of a test. H3: with the same parameters, the median z against the closest competitor (the planner plus a cached value) was about 3.9; it was 4.4 against the planner and 11.5 to 11.8 against the FKR and aspiration models. Both figures come from simulation and depend on the assumed parameters.
+
+Statistical power
+Simulations used the DBF 2018 Table 3 design (δ > 0, without the 2011 sessions: 85 sessions and about 32,000 first-round choices) and parameters from Sheng (submitted) and FKR (2024). Scripts, settings, seeds and raw outputs are in simulations_v2.zip (attached).
+H1: 300 simulated data sets per scenario. With one length sequence per session (about 81 clusters), the 95% CI lay entirely above zero in 39% of data sets when the PC generated the data (37% with one sequence per treatment, about 25 clusters), and in 3% to 4% when the planner did. Each H2 cell: 17% to 23%. These rates are too low for a confirmatory test, so H1 and H2 are reported as estimates.
+H3: seven generating models × 30 data sets, each fitted with all seven models (random-intercept SD 1; after round 1, both partners follow FKR's semi-grim rule). When the PC generated the data, H3 gave support in 30/30 data sets (28/30 when clustering by treatment), and BIC selected the PC in 30/30. When any of the six competitor specifications generated the data, support occurred in 0/180 (95% upper bound about 2%). Sensitivity: one sequence per treatment (26 clusters), 20/20 support; random-intercept SD 2, 10/10 (9/10 by treatment); PC learning rate halved (η = 0.031), 14/20 (9/20 by treatment); fitting without the random intercept, 4/20, which is why every model includes it.
+Limitations: the match counts in Table 3 may be upper bounds; the 58 sessions added by FKR were not simulated; each competitor was simulated at a single parameter set; and the data may follow none of the seven models.
+
+Inference criteria
+H3 (confirmatory). For each of the six competitor specifications j: ΔBIC_j = BIC_j − BIC_PC and z_j = (ΔBIC_j / 2) / SE_j, with SE_j = sqrt(G/(G − 1) · Σ_g (D_g − mean D)²). Here D_g is the sum, over the participants in length sequence g, of the difference in marginal log-likelihood (PC minus j). Support: z_j > 1.645 for all j. Against: z_j < −1.645 for at least one j, meaning that competitor fits significantly better. Otherwise: inconclusive. Each comparison is one-sided at 5%; no multiplicity correction is needed because support requires all comparisons. This is a Vuong-type test with a BIC penalty and cluster-robust variance (Vuong, 1989). The planner is the special case η = 0 of the PC, where the normal approximation does not hold; for this pair the false-positive rate is taken from the simulations (0/30 support when the planner generated the data).
+H1: estimate and 95% CI (CR1 by sequence, t with G − 1 degrees of freedom); no test. A CI entirely below zero counts as evidence against the PC.
+H2, H4 and all other analyses: estimates and intervals only, labelled exploratory.
+Conclusions, fixed in advance:
+•	H3 support, and the H1 CI not entirely below zero: among these seven models, the PC is the most parsimonious account of the data.
+•	H3 support, but the H1 CI entirely below zero: the advantage in the model comparison does not come from the diagnostic signature, and the conclusion is inconclusive.
+•	H3 against: we report the competitor or competitors that fit significantly better.
+•	H3 inconclusive: we report all estimates.
+•	If the robustness checks show a direction inconsistency, as defined under Reliability and Robustness Testing, the overall conclusion becomes inconclusive.
+
+Assumption Violation/Model Non-Convergence
+Convergence is checked for every model: optimizer success, a maximum absolute gradient below 0.1, at least 3 of 10 starts within 0.01 of the best negative log-likelihood, and no parameter at a bound. If a check fails, we increase to 50 starts and 60 quadrature nodes. If it still fails, we run Nelder–Mead from the best point. If it still fails, we report the best result, mark the model as not converged, and record every H3 comparison involving it as inconclusive. Parameters at a bound are reported as such. Data problems follow the rules under Missing data. If the payoff coding in the package cannot be established, both FKR codings are still compared and the H3 rule is unchanged. Every departure from this plan, including corrections of data coding, will be listed in a deviations table with its reason, whether results had been seen when it was decided, and its effect on the conclusions.
+
+Reliability and Robustness Testing
+H3 robustness checks, each reported in full:
+1.	Clustering by treatment instead of length sequence.
+2.	1.5 times as many quadrature nodes (60).
+3.	Leave one paper out: all models refitted without each paper in turn, and H3 recomputed.
+4.	Leave-one-sequence-out cross-validation: each model refitted without one sequence and scored by the held-out log-likelihood; we report the summed difference (PC minus each competitor) and the number of folds won.
+5.	No random intercept.
+Direction rule: for each competitor, the PC's advantage must keep the sign it has in the main analysis (a positive ΔBIC; in check 4, a positive summed held-out log-likelihood difference). Significance is not required, because some checks have low power: without the random intercept, support occurred in only 4/20 simulated data sets, but the direction was right in 20/20. In check 3, a reversal for any competitor when any single paper is left out counts as an inconsistency. If any check reverses the direction for any competitor, the overall conclusion is inconclusive.
+H1 robustness checks (estimates only): controlling for log(1 + matches remaining in the session); controlling for log(1 + rounds played before the match); and dropping each session's last three matches. A fourth check in our research plan, classifying the previous partner from its play in other matches, is not possible because the FKR file does not identify partners, and it will not be done. Code for these three checks is not in the tagged commit; it will be added before the choice data are read, and its commit will be reported.
+Parameter recovery at the fitted values (data simulated on the Table 3 design and refitted) is a check only and does not change any decision.
+
+Exploratory analysis
+All exploratory results will be labelled as exploratory and will not change the H3 conclusion.
+•	H2 (split by own previous first move) and H4 (decreasing learning rate), as described under Hypotheses.
+•	Hierarchical Bayesian versions of the models (Stan or PyMC) with participant-level learning rates, after a parameter-recovery check. If they disagree with the main analysis, we report the disagreement.
+•	Simulation-based predictive checks: 100 simulated data sets per fitted model on the observed design (sessions, group sizes, payoffs and length sequences), with H1 and H2 recomputed in each. We report where the observed slopes fall in each model's simulated distribution.
+•	An aspiration model whose aspiration level is updated after each match from the average payoff per round, after Karandikar et al. (1998).
+•	A pooled analysis that includes the Dal Bó & Fréchette (2011) sessions.
+•	Descriptive results by paper and treatment.
