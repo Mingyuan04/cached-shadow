@@ -1,0 +1,32 @@
+{
+  "_about": "Constants copied from the OSF registration of Aim 1. Change a value only to match the registered text; any other change is a deviation and goes into deviations.csv.",
+  "registration": "fill in before committing: URL or DOI of the main registration",
+
+  "_h3": "Inference criteria: one-sided 5% per comparison.",
+  "h3_z_critical": 1.645,
+
+  "_n_min": "Missing data rule 1: H3 stays confirmatory only with at least this many sessions in the confirmatory sample. Set it to the number in your registration.",
+  "n_min_sessions": 57,
+
+  "_fit": "Statistical models: 40-node Gauss-Hermite quadrature, 10 starting values per model.",
+  "quadrature_nodes": 40,
+  "starts": 10,
+
+  "_convergence": "Assumption Violation/Model Non-Convergence. convergence_mode: literal = the registered text as written; clarified = projected gradient and a parameter at a bound reported but not failing (use only if that clarification is registered before the choice data are read).",
+  "max_abs_gradient": 0.1,
+  "min_starts_at_best": 3,
+  "start_tolerance": 0.01,
+  "bound_tolerance": 1e-6,
+  "escalation_starts": 50,
+  "escalation_nodes": 60,
+  "convergence_mode": "clarified",
+
+  "_missing": "Missing data rule 2: a session is dropped when more than this share of its matches have missing rounds or disagreeing lengths.",
+  "problem_match_share_to_drop_session": 0.10,
+
+  "_robust": "Reliability and Robustness Testing, check 2: 1.5 times as many quadrature nodes.",
+  "robust_nodes_factor": 1.5,
+
+  "_h1": "Effect size: slope implied by the prediction cache on these designs (simulation), percentage points per round; for comparison only.",
+  "h1_reference_slope_pp": 0.25
+}

@@ -1,0 +1,11 @@
+This registration freezes the inclusion list for the preregistered secondary analysis "Cached prediction or cached value?" ([[main registration URL or DOI]]), as specified there under Unit of analysis.
+
+The FKR package (https://doi.org/10.3886/E182668V1) was downloaded on [[date, time, time zone]], after the main registration. On [[date, time]], the structure check (aim1/run_aim1.py fkr-structure) read only the design columns listed in structure_manifest.json. The choice columns c and opp_c, and every column derived from them, have not been read.
+
+inclusion_draft.csv is the program's draft; inclusion_frozen.csv is the list after checking each paper against its original description, using design information only. Each change is explained in the reason column. SHA-256 of inclusion_frozen.csv: [[sha256]]. Confirmatory sample: [[N]] sessions; pooled analysis only (Dal Bó & Fréchette, 2011): [[N]]; excluded: [[N]]; independent length sequences: [[G]]. Sessions clustered by session (Missing data rule 3): [[none, or list]].
+
+Departures from the registered inclusion rules: [[none, or list]].
+
+Analysis code. The main registration cites commit bc0692831bab982c24f0446f63ac1a5a6b77b390 (tag aim1-prereg-v1). Before any choice data were read, the code was extended to implement registered steps that it did not yet implement (Missing data rules 1-3, the three H1 robustness checks, the convergence procedure, the direction rule and the registered conclusions), without changing any hypothesis, model, threshold or decision rule: commit [[v2 commit]] (tag aim1-postreg-v2). CHANGES_v2.md lists each change with the registered text it implements, and the choices the registered text leaves open.
+
+[[Optional, only if you adopt it: Clarification of the convergence checks, made before any choice data were read. "Maximum absolute gradient" refers to the projected gradient: a component at an active bound that points out of the parameter space counts as zero. A parameter at a bound is reported but does not by itself fail the convergence check, because several competitors contain the planner as the special case at such a bound (for example a learning rate of 0), so an estimate there can be a legitimate optimum. The other checks and the escalation procedure are unchanged.]]

@@ -244,15 +244,26 @@ def dbf2019_phases(dbf_path: str, sessions: pd.DataFrame) -> pd.DataFrame:
                                        "phase1_last_inter", "original", "note"])
 
 
-def _draft(sessions: pd.DataFrame, dups: pd.DataFrame, phases: pd.DataFrame | None) -> pd.DataFrame:
+def _draft(sessions: pd.DataFrame, dups: pd.DataFrame, phases: pd.DataFrame | None,
+           disagree: pd.DataFrame | None = None) -> pd.DataFrame:
     dr = sessions[["session", "paper", "treatments_in_session", "deltas_in_session",
                    "n_subjects", "n_supergames"]].copy()
     dr["paper_code"] = [("DF2011" if _is_df2011(p) else _slug(p)) for p in dr["paper"]]
     dr["role"] = np.where(dr["paper_code"] == "DF2011", "pooled_only", "confirmatory")
     dr["include"] = 1
     dr["last_inter"] = np.nan
+    dr["cluster"] = ""
     notes = {s: [] for s in dr["session"]}
     check = {s: [] for s in dr["session"]}
+    # subjects of one session disagree on supergame lengths: either data problems
+    # (Missing data rule 2) or lengths drawn per pair (rule 3: cluster = session)
+    if disagree is not None and len(disagree):
+        n_dis = disagree.groupby("session")["inter"].nunique()
+        for s, n_sg in zip(sessions["session"], sessions["n_supergames"]):
+            if s in n_dis.index:
+                check[s].append(f"subjects disagree on the length of {int(n_dis[s])} of {int(n_sg)} supergames: "
+                                "if the paper drew lengths per pair, set cluster = session; otherwise these "
+                                "supergames are dropped under Missing data rule 2")
     # within-session change of delta or treatment: first block only
     for s, ch in zip(sessions["session"], sessions["first_change_inter"]):
         if pd.notna(ch):
@@ -308,7 +319,7 @@ def _draft(sessions: pd.DataFrame, dups: pd.DataFrame, phases: pd.DataFrame | No
             check[s].append("confirm this is a DF2011 session (not confirmatory)")
     dr["reason"] = [" ; ".join(notes[s]) for s in dr["session"]]
     dr["check_before_freezing"] = [" ; ".join(check[s]) for s in dr["session"]]
-    cols = ["session", "paper", "paper_code", "role", "include", "last_inter", "reason",
+    cols = ["session", "paper", "paper_code", "role", "include", "last_inter", "cluster", "reason",
             "check_before_freezing", "treatments_in_session", "deltas_in_session",
             "n_subjects", "n_supergames"]
     return dr[cols]
@@ -332,7 +343,7 @@ def structure_report(path: str, out_dir: str, dbf_path: str | None = None) -> di
                       .reset_index())
     papers["first_round_decisions"] = (sessions.assign(fr=sessions["n_subjects"] * sessions["n_supergames"])
                                        .groupby("paper")["fr"].sum().values)
-    draft = _draft(sessions, dups, phases)
+    draft = _draft(sessions, dups, phases, disagree)
     out = {"structure_papers.csv": papers, "structure_sessions.csv": sessions,
            "structure_sequences.csv": seqs, "structure_duplicates.csv": dups,
            "structure_length_disagreements.csv": disagree,
@@ -360,18 +371,27 @@ def structure_report(path: str, out_dir: str, dbf_path: str | None = None) -> di
 def convert(path: str, frozen_path: str, out_csv: str, payoffs_path: str | None = None) -> pd.DataFrame:
     """Stage 2. rounds.csv in the repo schema + paper, for the frozen sessions only.
 
-    frozen list columns: session, include (1/0), paper_code, last_inter (blank = all).
+    frozen list columns: session, include (1/0), paper_code, last_inter (blank = all),
+    optional cluster ("session" = cluster this session by itself, registered Missing
+    data rule 3; anything else or blank = cluster by length sequence).
     payoffs (optional CSV): paper_treat, R, T, S, P - raw stage-game payoffs from the
     original papers, used when the package stores normalized payoffs (r = 1, p = 0)."""
-    fr = pd.read_csv(frozen_path)
+    fr = pd.read_csv(frozen_path, dtype={"session": str})
     need = {"session", "include", "paper_code", "last_inter"}
     if not need <= set(fr.columns):
         raise ValueError(f"frozen list lacks {sorted(need - set(fr.columns))}")
+    if "cluster" not in fr.columns:
+        fr["cluster"] = ""
+    fr["cluster_by_session"] = (fr["cluster"].fillna("").astype(str).str.strip().str.lower() == "session").astype(int)
     keep = fr[fr["include"] == 1]
     d = pd.read_csv(path, usecols=DESIGN_COLS + CHOICE_COLS, low_memory=False)
     d["session"] = d["session"].astype(str)
     keep = keep.assign(session=keep["session"].astype(str))
-    d = d.merge(keep[["session", "paper_code", "last_inter"]], on="session", how="inner")
+    absent = sorted(set(keep["session"]) - set(d["session"]))
+    if absent:
+        raise ValueError(f"{len(absent)} sessions of the frozen list are not in the data file "
+                         f"(were the session ids changed when the list was edited?): {absent[:10]}")
+    d = d.merge(keep[["session", "paper_code", "last_inter", "cluster_by_session"]], on="session", how="inner")
     d = d[d["last_inter"].isna() | (d["inter"] <= d["last_inter"])]
     for col in CHOICE_COLS:
         bad = ~d[col].isin([1, -1])
@@ -396,6 +416,7 @@ def convert(path: str, frozen_path: str, out_csv: str, payoffs_path: str | None 
         "match": d["inter"].astype(int), "round": d["round"].astype(int),
         "coop": (d["c"] == 1).astype(int), "partner_coop": (d["opp_c"] == 1).astype(int),
         "paper": d["paper_code"].astype(str),
+        "cluster_by_session": d["cluster_by_session"].astype(int),
     }).sort_values(["session", "subject", "match", "round"]).reset_index(drop=True)
     os.makedirs(os.path.dirname(os.path.abspath(out_csv)), exist_ok=True)
     out.to_csv(out_csv, index=False)
@@ -403,6 +424,8 @@ def convert(path: str, frozen_path: str, out_csv: str, payoffs_path: str | None 
            "frozen_list": os.path.abspath(frozen_path), "frozen_sha256": sha256(frozen_path),
            "payoffs": os.path.abspath(payoffs_path) if payoffs_path else None,
            "normalized_payoffs_in": warn,
+           "sessions_clustered_by_session": sorted(map(str, pd.unique(out.loc[out["cluster_by_session"] == 1,
+                                                                                "session"]))),
            "rows": int(len(out)), "sessions": int(out["session"].nunique()),
            "subjects": int(out["subject"].nunique()),
            "written": _dt.datetime.now().isoformat(timespec="seconds")}

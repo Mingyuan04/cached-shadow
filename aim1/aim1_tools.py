@@ -56,6 +56,36 @@ START_RANGES = {                             # where random starting values are 
     "aspiration": [(-2, 2), (-3, 3), (0.01, 0.5), (0.0, 1.0)],
     "prediction_cache_avg": [(0.2, 3), (-2, 2), (0.05, 0.6), (0.2, 0.8), (1.0, 60.0)],
 }
+PARAM_NAMES = {                              # order of theta in h3_recovery.MODELS; sigma comes last
+    "planner": ["beta", "b", "kappa", "p0"],
+    "prediction_cache": ["beta", "b", "kappa", "p0", "eta"],
+    "value_cache": ["a0", "lambda", "alpha"],
+    "value_plus": ["beta", "b", "kappa", "p0", "lambda"],
+    "fkr_norm": ["alpha", "beta", "lambda"],
+    "fkr_rawT": ["alpha", "beta", "lambda"],
+    "aspiration": ["alpha", "beta", "lambda", "A"],
+    "prediction_cache_avg": ["beta", "b", "kappa", "p0", "n0"],
+}
+H1_XS = ["Lrel_prev", "c1_prev", "log_match"]
+
+
+# ------------------------------------------------------------ registered constants
+RULES_PATH = os.path.join(HERE, "registered_rules.json")
+
+
+def load_rules(path: str | None = None) -> dict:
+    """Constants copied from the OSF registration (aim1/registered_rules.json).
+    Keys starting with "_" are comments."""
+    with open(path or RULES_PATH, encoding="utf-8") as f:
+        rules = json.load(f)
+    rules = {k: v for k, v in rules.items() if not k.startswith("_")}
+    if rules.get("convergence_mode") not in ("literal", "clarified"):
+        raise ValueError('convergence_mode must be "literal" or "clarified"')
+    return rules
+
+
+def param_names(model: str) -> list:
+    return PARAM_NAMES[model] + ["sigma"]
 
 
 # ------------------------------------------------------------ step 11
@@ -114,15 +144,18 @@ def build_matches(rounds: pd.DataFrame) -> pd.DataFrame:
     return m
 
 
-def assign_sequences(m: pd.DataFrame):
+def assign_sequences(m: pd.DataFrame, session_only=()):
     """Cluster id = realized length sequence. Sessions whose (match -> L)
     vectors are equal, or one is the start of the other, share a sequence.
+    Sessions listed in `session_only` (frozen list: cluster = session; registered
+    Missing data rule 3) are each their own cluster.
     Returns (m with seq_id, table of sessions, rows where subjects of one session
     disagree on a match's length)."""
+    session_only = {str(s) for s in session_only}
     per = m.groupby(["session", "match"])["L"].agg(["nunique", "first"]).reset_index()
-    disagree = per[per["nunique"] > 1]
+    disagree = per[(per["nunique"] > 1) & ~per["session"].astype(str).isin(session_only)]
     vecs = per.sort_values(["session", "match"]).groupby("session")["first"].apply(tuple)
-    order = sorted(vecs.index, key=lambda s: -len(vecs[s]))
+    order = sorted([s for s in vecs.index if str(s) not in session_only], key=lambda s: -len(vecs[s]))
     heads, seq_of = [], {}
     for s in order:
         v = vecs[s]
@@ -133,11 +166,58 @@ def assign_sequences(m: pd.DataFrame):
         else:
             seq_of[s] = len(heads)
             heads.append(v)
+    nxt = len(heads)
+    for s in vecs.index:
+        if str(s) in session_only:
+            seq_of[s] = nxt
+            nxt += 1
     out = m.copy()
     out["seq_id"] = out["session"].map(seq_of)
     table = pd.DataFrame({"session": list(vecs.index), "seq_id": [seq_of[s] for s in vecs.index],
-                          "n_matches": [len(v) for v in vecs]})
+                          "n_matches": [len(v) for v in vecs],
+                          "cluster": ["session" if str(s) in session_only else "length sequence"
+                                      for s in vecs.index]})
     return out, table, disagree
+
+
+def apply_data_rules(rounds: pd.DataFrame, share_limit: float = 0.10, session_only=()):
+    """Registered Missing data rule 2, applied before any match table is built:
+    - a subject's match whose rounds are not 1..L is dropped for that subject;
+    - a match whose length differs across the subjects of a session is dropped for
+      every subject of the session (not checked for sessions clustered by session,
+      whose pairs may have their own lengths);
+    - a session is dropped whole when more than `share_limit` of its matches have
+      either problem.
+    Returns (rounds kept, one row per dropped session or match)."""
+    session_only = {str(s) for s in session_only}
+    r = rounds.copy()
+    r["_s"] = r["session"].astype(str)
+    per = (r.groupby(["_s", "subject", "match"])["round"]
+             .agg(lambda s: bool(np.array_equal(np.sort(s.to_numpy()), np.arange(1, len(s) + 1))))
+             .rename("rounds_ok").reset_index())
+    lens = r.groupby(["_s", "subject", "match"])["round"].max().rename("L").reset_index()
+    nlen = lens.groupby(["_s", "match"])["L"].nunique().rename("n_lengths").reset_index()
+    nlen = nlen[~nlen["_s"].isin(session_only)]
+    bad_sm = set(zip(nlen.loc[nlen["n_lengths"] > 1, "_s"], nlen.loc[nlen["n_lengths"] > 1, "match"]))
+    bad_rounds = per[~per["rounds_ok"]]
+    bad_ssm = set(zip(bad_rounds["_s"], bad_rounds["subject"], bad_rounds["match"]))
+    problem_sm = bad_sm | {(s, mt) for s, _, mt in bad_ssm}
+    n_matches = r.groupby("_s")["match"].nunique()
+    share = {s: sum(1 for ss, _ in problem_sm if ss == s) / n for s, n in n_matches.items()}
+    drop_sessions = {s for s, v in share.items() if v > share_limit}
+    rows = [{"session": s, "subject": "all", "match": "all",
+             "problem": f"{share[s]:.1%} of its matches have missing rounds or disagreeing lengths",
+             "action": "session dropped"} for s in sorted(drop_sessions)]
+    rows += [{"session": s, "subject": "all", "match": mt, "problem": "subjects disagree on the match length",
+              "action": "match dropped for every subject"}
+             for s, mt in sorted(bad_sm) if s not in drop_sessions]
+    rows += [{"session": s, "subject": sub, "match": mt, "problem": "rounds are not 1..L",
+              "action": "match dropped for this subject"}
+             for s, sub, mt in sorted(bad_ssm, key=str) if s not in drop_sessions and (s, mt) not in bad_sm]
+    keep = np.array([(s not in drop_sessions) and ((s, mt) not in bad_sm) and ((s, sub, mt) not in bad_ssm)
+                     for s, sub, mt in zip(r["_s"], r["subject"], r["match"])], dtype=bool)
+    problems = pd.DataFrame(rows, columns=["session", "subject", "match", "problem", "action"])
+    return r.loc[keep].drop(columns="_s").reset_index(drop=True), problems
 
 
 def quality_report(rounds: pd.DataFrame, m: pd.DataFrame) -> dict:
@@ -162,24 +242,52 @@ def quality_report(rounds: pd.DataFrame, m: pd.DataFrame) -> dict:
 
 
 # ------------------------------------------------------------ step 14
+def _slope_row(label: str, sub: pd.DataFrame, xs: list, cluster: str) -> dict:
+    """Slope of Lrel_prev (percentage points per extra round), CR1 SE clustered by
+    `cluster`, 95% CI from a t distribution with G - 1 degrees of freedom."""
+    b, se = fe_ols(sub, xs=xs, cluster=cluster)
+    G = sub[cluster].nunique()
+    t = stats.t.ppf(0.975, G - 1)
+    return {"estimate": label, "n": len(sub), "subjects": sub["subject"].nunique(), "clusters": G,
+            "slope_pp": 100 * b["Lrel_prev"], "se_pp": 100 * se["Lrel_prev"],
+            "ci_low_pp": 100 * (b["Lrel_prev"] - t * se["Lrel_prev"]),
+            "ci_high_pp": 100 * (b["Lrel_prev"] + t * se["Lrel_prev"])}
+
+
 def h1_estimate(m: pd.DataFrame, cluster: str = "seq_id") -> pd.DataFrame:
     """H1 (pooled) and H2 (split by own previous first move) in the subset where
-    the previous partner never cooperated. Slopes in percentage points per extra
-    round; CR1 SEs clustered by `cluster`; 95% CI from t with G - 1 df."""
+    the previous partner never cooperated in any round."""
     x = _design(m)
     strict = x[x["o_any_prev"] == 0]
-    rows = []
-    for label, sub, xs in [("H1: pooled", strict, ["Lrel_prev", "c1_prev", "log_match"]),
-                           ("H2: own previous first move C", strict[strict["c1_prev"] == 1], ["Lrel_prev", "log_match"]),
-                           ("H2: own previous first move D", strict[strict["c1_prev"] == 0], ["Lrel_prev", "log_match"])]:
-        b, se = fe_ols(sub, xs=xs, cluster=cluster)
-        G = sub[cluster].nunique()
-        t = stats.t.ppf(0.975, G - 1)
-        rows.append({"estimate": label, "n": len(sub), "subjects": sub["subject"].nunique(), "clusters": G,
-                     "slope_pp": 100 * b["Lrel_prev"], "se_pp": 100 * se["Lrel_prev"],
-                     "ci_low_pp": 100 * (b["Lrel_prev"] - t * se["Lrel_prev"]),
-                     "ci_high_pp": 100 * (b["Lrel_prev"] + t * se["Lrel_prev"])})
-    return pd.DataFrame(rows)
+    specs = [("H1: pooled", strict, H1_XS),
+             ("H2: own previous first move C", strict[strict["c1_prev"] == 1], ["Lrel_prev", "log_match"]),
+             ("H2: own previous first move D", strict[strict["c1_prev"] == 0], ["Lrel_prev", "log_match"])]
+    return pd.DataFrame([_slope_row(label, sub, xs, cluster) for label, sub, xs in specs])
+
+
+def add_session_position(m: pd.DataFrame) -> pd.DataFrame:
+    """Per subject (all subjects of a session play the same matches): matches
+    remaining after this one, rounds played before it, and log(1 + each)."""
+    m = m.sort_values(["subject", "match"]).copy()
+    g = m.groupby("subject")
+    m["remaining"] = g["match_index"].transform("max") - m["match_index"]      # 0 = last match
+    m["rounds_before"] = g["L"].cumsum() - m["L"]
+    m["log_remaining"] = np.log1p(m["remaining"])
+    m["log_rounds_before"] = np.log1p(m["rounds_before"])
+    return m
+
+
+def h1_robustness(m: pd.DataFrame, cluster: str = "seq_id") -> pd.DataFrame:
+    """The three registered H1 robustness checks (estimates only), same subset,
+    model and clustering as H1: + log(1 + matches remaining in the session);
+    + log(1 + rounds played before the match); without each session's last three
+    matches."""
+    x = _design(add_session_position(m))
+    strict = x[x["o_any_prev"] == 0]
+    specs = [("H1 + log(1 + matches remaining in the session)", strict, H1_XS + ["log_remaining"]),
+             ("H1 + log(1 + rounds played before the match)", strict, H1_XS + ["log_rounds_before"]),
+             ("H1 without each session's last three matches", strict[strict["remaining"] >= 3], H1_XS)]
+    return pd.DataFrame([_slope_row(label, sub, xs, cluster) for label, sub, xs in specs])
 
 
 # ------------------------------------------------------------ step 15
@@ -238,8 +346,10 @@ def fit_model(model: str, d: dict, n_starts: int = 10, Q: int = 40, seed: int = 
     k = len(H.MODELS[model][1]) + (0 if pooled else 1)
     return {"model": model, "pooled": pooled, "Q": 1 if pooled else Q, "x": [float(v) for v in best.x],
             "nll": float(best.fun), "k": k, "n_obs": lik.n_obs, "bic": float(2 * best.fun + k * np.log(lik.n_obs)),
-            "success": bool(best.success), "max_abs_grad": float(np.max(np.abs(best.jac))),
-            "starts": len(runs), "starts_within_0.01": int(sum(abs(r.fun - best.fun) < 0.01 for r in runs)),
+            "success": bool(best.success), "grad": [float(v) for v in best.jac],
+            "max_abs_grad": float(np.max(np.abs(best.jac))), "bounds": [list(b) for b in bounds],
+            "method": "L-BFGS-B", "starts": len(runs),
+            "starts_within_0.01": int(sum(abs(r.fun - best.fun) < 0.01 for r in runs)),
             "all_start_nll": [float(r.fun) for r in runs]}
 
 
@@ -248,19 +358,113 @@ def subject_ll(fit: dict, d: dict) -> np.ndarray:
     return H.Lik(fit["model"], d, Q=fit["Q"]).subject_ll(fit["x"])
 
 
+# ------------------------------------------------------------ convergence (registered procedure)
+def convergence_checks(f: dict, rules: dict) -> dict:
+    """The four registered checks for one fit: optimizer success, maximum absolute
+    gradient below rules["max_abs_gradient"], at least rules["min_starts_at_best"]
+    starts within rules["start_tolerance"] of the best negative log-likelihood,
+    and no parameter at a bound.
+
+    convergence_mode "literal" applies the registered text as written: the raw
+    gradient is used and any parameter at a bound fails the check.
+    convergence_mode "clarified" (only if that clarification was registered before
+    the choice data were read): the gradient is the projected gradient (a component
+    at an active bound that points out of the parameter space counts as zero), and a
+    parameter at a bound is reported but does not fail the check."""
+    x = np.asarray(f["x"], float)
+    g = np.asarray(f["grad"], float)
+    lo = np.array([b[0] for b in f["bounds"]], float)
+    hi = np.array([b[1] for b in f["bounds"]], float)
+    tol = float(rules["bound_tolerance"])
+    fixed = (hi - lo) <= 0                                   # e.g. sigma fixed at 0 in pooled fits
+    at_lo = (np.abs(x - lo) <= tol * np.maximum(1.0, np.abs(lo))) & ~fixed
+    at_hi = (np.abs(hi - x) <= tol * np.maximum(1.0, np.abs(hi))) & ~fixed
+    literal = rules["convergence_mode"] == "literal"
+    used = g.copy()
+    used[fixed] = 0.0
+    if not literal:
+        used[(at_lo & (g > 0)) | (at_hi & (g < 0))] = 0.0
+    best = f["nll"]
+    n_at = int(sum(abs(v - best) < rules["start_tolerance"] for v in f.get("all_start_nll", [best])))
+    names = param_names(f["model"])
+    res = {"optimizer_success": bool(f["success"]),
+           "max_abs_gradient": float(np.max(np.abs(used))),
+           "starts_at_best": n_at,
+           "at_bound": [names[i] for i in np.flatnonzero(at_lo | at_hi)]}
+    res["gradient_ok"] = res["max_abs_gradient"] < rules["max_abs_gradient"]
+    res["starts_ok"] = n_at >= rules["min_starts_at_best"]
+    res["bound_ok"] = (not res["at_bound"]) if literal else True
+    res["passed"] = bool(res["optimizer_success"] and res["gradient_ok"] and res["starts_ok"] and res["bound_ok"])
+    return res
+
+
+def nelder_mead_from(f: dict, d: dict) -> dict:
+    """Nelder-Mead (with the same bounds) from the best point of fit f."""
+    lik = H.Lik(f["model"], d, Q=f["Q"])
+    r = minimize(lambda th: lik(th)[0], np.asarray(f["x"], float), method="Nelder-Mead",
+                 bounds=[tuple(b) for b in f["bounds"]],
+                 options={"maxiter": 20000, "maxfev": 40000, "xatol": 1e-7, "fatol": 1e-9, "adaptive": True})
+    nll, g = lik(r.x)
+    out = dict(f)
+    out.update({"x": [float(v) for v in r.x], "nll": float(nll),
+                "bic": float(2 * nll + f["k"] * np.log(f["n_obs"])), "success": bool(r.success),
+                "grad": [float(v) for v in g], "max_abs_grad": float(np.max(np.abs(g))),
+                "method": "Nelder-Mead", "all_start_nll": list(f["all_start_nll"]) + [float(nll)]})
+    out["starts_within_0.01"] = int(sum(abs(v - nll) < 0.01 for v in out["all_start_nll"]))
+    return out
+
+
+def fit_with_checks(model: str, d: dict, rules: dict, seed: int = 0, starts=None, nodes=None) -> dict:
+    """Registered procedure (Assumption Violation/Model Non-Convergence): fit with the
+    registered starts and nodes; if a check fails, refit with rules["escalation_starts"]
+    starts and rules["escalation_nodes"] nodes; if it still fails, run Nelder-Mead from
+    the best point; if it still fails, keep the best result and mark the model as not
+    converged (every H3 comparison involving it is then inconclusive)."""
+    starts = int(starts or rules["starts"])
+    nodes = int(nodes or rules["quadrature_nodes"])
+    f = fit_model(model, d, n_starts=starts, Q=nodes, seed=seed)
+    chk = convergence_checks(f, rules)
+    stage = f"{starts} starts, {nodes} nodes"
+    history = [dict(stage=stage, **chk)]
+    if not chk["passed"]:
+        es, en = int(rules["escalation_starts"]), int(rules["escalation_nodes"])
+        f = fit_model(model, d, n_starts=es, Q=en, seed=seed + 1000)
+        chk = convergence_checks(f, rules)
+        stage = f"{es} starts, {en} nodes"
+        history.append(dict(stage=stage, **chk))
+        if not chk["passed"]:
+            fn = nelder_mead_from(f, d)
+            chk_n = convergence_checks(fn, rules)
+            history.append(dict(stage="Nelder-Mead from the best point", **chk_n))
+            if chk_n["passed"] or fn["nll"] < f["nll"]:
+                f, chk, stage = fn, chk_n, "Nelder-Mead from the best point"
+    f["convergence"] = {"converged": bool(chk["passed"]), "mode": rules["convergence_mode"],
+                        "final_stage": stage, "final": chk, "history": history}
+    return f
+
+
+def converged(f: dict) -> bool:
+    """Fits without a convergence record (robustness refits) count as converged."""
+    return bool(f.get("convergence", {}).get("converged", True))
+
+
 # ------------------------------------------------------------ step 16
 def h3_decision(fits: dict, d: dict, cluster: str = "seq_id", crit: float = 1.645):
     """z_j = ((BIC_j - BIC_PC) / 2) / SE_j for every competitor j; SE_j from
     the cluster sums of the per-subject log-likelihood differences.
-    Support if all z_j > crit; against if any z_j < -crit; else inconclusive."""
+    Support if all z_j > crit; against if any z_j < -crit; else inconclusive.
+    A comparison involving a model marked as not converged is inconclusive: it can
+    neither pass nor make the competitor significantly better."""
     pc = dict(fits[PC], Li=subject_ll(fits[PC], d))
     rows = []
     for name, f in fits.items():
         if name == PC:
             continue
         z, G = H.zstat(pc, dict(f, Li=subject_ll(f, d)), d[cluster])
+        ok = converged(fits[PC]) and converged(f)
         rows.append({"competitor": name, "dBIC": f["bic"] - pc["bic"], "z": z, "clusters": G,
-                     "passes": z > crit, "competitor_better": z < -crit})
+                     "both_converged": ok, "passes": bool(ok and z > crit),
+                     "competitor_better": bool(ok and z < -crit)})
     t = pd.DataFrame(rows)
     verdict = "support" if t["passes"].all() else ("against" if t["competitor_better"].any() else "inconclusive")
     return t, verdict
@@ -295,17 +499,98 @@ def cv_summary(cv: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def h3_without_each(d: dict, fits: dict, key: str = "paper", cluster: str = "seq_id") -> pd.DataFrame:
-    """Refit all models leaving out one paper (or treatment) at a time and redo H3."""
+def h3_without_each(d: dict, fits: dict, key: str = "paper", cluster: str = "seq_id",
+                    crit: float = 1.645) -> pd.DataFrame:
+    """Refit all models leaving out one paper (or treatment) at a time and redo H3.
+    One row per left-out paper and competitor, so that the registered direction rule
+    can be checked for every competitor."""
     rows = []
     for p in np.unique(d[key]):
         dd = subset(d, d[key] != p)
-        f2 = {name: fit_model(name, dd, Q=f["Q"], pooled=f["pooled"], x0_list=[f["x"]], n_starts=1)
-              for name, f in fits.items()}
-        t, verdict = h3_decision(f2, dd, cluster)
-        rows.append({"left_out": p, "verdict": verdict, "min_z": t["z"].min(),
-                     "weakest": t.loc[t["z"].idxmin(), "competitor"]})
+        f2 = {}
+        for name, f in fits.items():
+            f2[name] = fit_model(name, dd, Q=f["Q"], pooled=f["pooled"], x0_list=[f["x"]], n_starts=1)
+            if "convergence" in f:
+                f2[name]["convergence"] = {"converged": converged(f)}
+        t, verdict = h3_decision(f2, dd, cluster, crit)
+        for _, r in t.iterrows():
+            rows.append({"left_out": p, "competitor": r["competitor"], "dBIC": r["dBIC"], "z": r["z"],
+                         "clusters": r["clusters"], "verdict_without_it": verdict})
     return pd.DataFrame(rows)
+
+
+# ------------------------------------------------------------ registered conclusion
+ROBUST_FILES = {   # file written by `robust` -> check name in the registration
+    "robust_treatment_clusters.csv": "1. clustering by treatment",
+    "robust_more_nodes.csv": "2. 1.5 times as many quadrature nodes",
+    "robust_leave_one_paper_out.csv": "3. leave one paper out",
+    "robust_cv_summary.csv": "4. leave-one-sequence-out cross-validation",
+    "robust_pooled.csv": "5. no random intercept",
+}
+
+
+def conclude(out_dir: str, rules: dict) -> dict:
+    """Apply the registered inference criteria and direction rule to the outputs of
+    h1, h3 and robust. Writes conclusion.json and robust_direction_checks.csv."""
+    p = lambda f: os.path.join(out_dir, f)
+    h3 = pd.read_csv(p("h3.csv"))
+    meta = json.load(open(p("h3_meta.json"), encoding="utf-8"))
+    h1 = pd.read_csv(p("h1_h2.csv")).set_index("estimate").loc["H1: pooled"]
+    main_sign = {c: int(np.sign(v)) for c, v in zip(h3["competitor"], h3["dBIC"])}
+    checks, missing = [], []
+    for fname, label in ROBUST_FILES.items():
+        if not os.path.exists(p(fname)):
+            missing.append(fname)
+            continue
+        t = pd.read_csv(p(fname))
+        col = "sum_diff" if fname == "robust_cv_summary.csv" else "dBIC"
+        for _, r in t.iterrows():
+            where = f" without {r['left_out']}" if "left_out" in t.columns else ""
+            s = int(np.sign(r[col]))
+            checks.append({"check": label + where, "competitor": r["competitor"], "statistic": col,
+                           "value": float(r[col]), "main_sign": main_sign[r["competitor"]],
+                           "same_direction": s == main_sign[r["competitor"]]})
+    checks = pd.DataFrame(checks, columns=["check", "competitor", "statistic", "value", "main_sign",
+                                           "same_direction"])
+    checks.to_csv(p("robust_direction_checks.csv"), index=False)
+    reversed_ = checks[~checks["same_direction"].astype(bool)]
+    verdict = meta["verdict"]
+    h1_below = bool(h1["ci_high_pp"] < 0)
+    better = list(h3.loc[h3["competitor_better"].astype(bool), "competitor"])
+    if verdict == "support" and not h1_below:
+        conclusion = "support"
+        text = "Among these seven models, the prediction cache is the most parsimonious account of the data."
+    elif verdict == "support":
+        conclusion = "inconclusive"
+        text = ("H3 support, but the H1 CI lies entirely below zero: the advantage in the model comparison "
+                "does not come from the diagnostic signature.")
+    elif verdict == "against":
+        conclusion = "against"
+        text = "Competitor(s) fitting significantly better than the prediction cache: " + ", ".join(better) + "."
+    else:
+        conclusion = "inconclusive"
+        text = "H3 inconclusive: all estimates are reported."
+    if len(reversed_):
+        conclusion = "inconclusive"
+        text += (" Direction inconsistency in the robustness checks (" +
+                 "; ".join(f"{a}: {b}" for a, b in zip(reversed_["check"], reversed_["competitor"])) +
+                 "), so the overall conclusion is inconclusive.")
+    exploratory = meta["n_sessions"] < rules["n_min_sessions"]
+    if exploratory:
+        text = (f"Exploratory (the confirmatory sample has {meta['n_sessions']} sessions, fewer than the "
+                f"registered {rules['n_min_sessions']}). " + text)
+    not_conv = meta.get("not_converged", [])
+    if not_conv:
+        text += " Not converged (comparisons inconclusive): " + ", ".join(not_conv) + "."
+    out = {"conclusion": conclusion, "statement": text, "h3_verdict": verdict, "exploratory": exploratory,
+           "h1_slope_pp": float(h1["slope_pp"]), "h1_ci_pp": [float(h1["ci_low_pp"]), float(h1["ci_high_pp"])],
+           "h1_reference_slope_pp": rules["h1_reference_slope_pp"], "h1_ci_entirely_below_zero": h1_below,
+           "competitors_significantly_better": better, "direction_reversals": int(len(reversed_)),
+           "robustness_files_missing": missing, "complete": not missing,
+           "n_sessions": meta["n_sessions"], "n_sequences": meta["n_sequences"],
+           "convergence_mode": meta.get("convergence_mode"), "not_converged": not_conv}
+    json.dump(out, open(p("conclusion.json"), "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    return out
 
 
 def fitted_params_json(fits: dict, path: str) -> None:

@@ -8,3 +8,5 @@ data/df2011_config.json
 .DS_Store
 .venv/
 
+out/
+out_*/
