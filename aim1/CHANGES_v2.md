@@ -1,8 +1,8 @@
 # aim1 v2: changes made after the OSF registration and before any choice data were read
 
-Main registration: [fill in the URL or DOI before committing].
+Main registration: https://osf.io/svm78. Frozen-list registration: https://osf.io/3dcvy.
 v1: tag `aim1-prereg-v1`, commit `bc0692831bab982c24f0446f63ac1a5a6b77b390` (cited in the registration).
-v2: tag `aim1-postreg-v2`; its commit number is recorded in the frozen-list registration.
+v2: tag `aim1-postreg-v2`, commit `11579a0f7ee5db0250b0c317f42591f6524d609b` (recorded in the frozen-list registration).
 
 v2 implements parts of the registered plan that v1 did not implement. No hypothesis, threshold,
 model, competitor or decision rule was changed. Registered constants are kept in

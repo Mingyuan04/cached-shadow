@@ -1,30 +1,52 @@
-# aim1：Aim 1 的分析代码（v2，注册后版本）
+# Aim 1: a preregistered test of the prediction cache in the meta-data
 
-配合《Aim 1 注册后操作手册：从冻结清单到结论》使用。把整个 `aim1/` 文件夹放到 cached-shadow 仓库根目录下，所有命令都在仓库根目录运行。依赖与仓库相同（numpy、pandas、scipy），测试另需 pytest。
+This folder holds the analysis code for Aim 1, a preregistered secondary analysis of first-round choices in indefinitely repeated prisoner's dilemmas. It asks whether people carry a prediction of how long relationships last (a *prediction cache*) from one match to the next, or only a record of what cooperation has paid. The data are the δ > 0 sessions compiled by Fudenberg & Karreskog Rehbinder (2024), without the Dal Bó & Fréchette (2011) sessions analysed in the first study of this repository.
 
-v2 只补上注册文本里写了、但 v1（标签 aim1-prereg-v1）还没有实现的部分，没有改动任何判定规则。改动清单与注册条目的对应见 `CHANGES_v2.md`。v2 必须在第一次读选择数据（fkr-convert）之前提交到仓库并打标签。
+- Main registration: https://osf.io/svm78 (hypotheses, models, decision rules, robustness checks, exploratory analyses). The registered text is also in [`../aim1_preregistration/prereregistration.txt`](../aim1_preregistration/prereregistration.txt).
+- Frozen-list registration: https://osf.io/3dcvy (inclusion list, chosen from design information only, and a clarification of the convergence checks, both before any choice data were read). Text in [`../aim1_preregistration/frozen_preregistration.txt`](../aim1_preregistration/frozen_preregistration.txt).
+- Data access and exposure records: [`../aim1_preregistration/`](../aim1_preregistration/).
+- Manuscript: in preparation.
 
-## 文件
+## Code versions
 
-| 文件 | 作用 |
-|---|---|
-| `run_aim1.py` | 子命令：fkr-structure、fkr-convert、combine、prep、h1、fit、h3、robust、conclude、ppc、explore |
-| `registered_rules.json` | 从注册文本抄来的常数：起点数、积分节点、收敛检查、升级办法、H3 下限 N_min、问题局比例等。只能改成与注册一致的值 |
-| `fkr_package.py` | 读 FKR (2024) 复现包的 one_step_ahead_data.csv，分两步：先只读设计列（结构检查、纳入清单草稿），清单冻结后再读选择；可选读 DBF (2019) 包的设计列，截取 phase 1、识别 DF2011 |
-| `aim1_tools.py` | 各步用到的函数，包括注册的缺失数据规则、H1 稳健性、收敛检查与升级、方向规则和结论 |
-| `h3_recovery.py` | 七个模型、带被试随机截距的似然、H3 统计量，以及判定规则的模拟 |
-| `make_mock_rounds.py` | 生成逐轮格式的模拟数据（仓库标准列 + paper） |
-| `configs.example.json` | 合并 FKR 包以外的数据时用的配置示例 |
-| `tests/test_aim1.py` | 收益与局长序列、与仓库模型代码一致、积分退化、整条流程能找回生成模型 |
-| `tests/test_fkr_example.py` | FKR (2024) 第 IV.B 节的数例：表 4 参数得 43.3%、65.5%、30.7%（原文 43.3%、65.6%、30.6%，差别来自参数舍入） |
-| `tests/test_fkr_package.py` | 两步读取：结构检查不读选择列；DF2011、δ 中途改变、DBF 两个版本重复、phase 1 截取；转换前后逐格一致；标准化收益提示 |
-| `tests/test_registered_rules.py` | v2 新增：缺失数据规则 1–3、H1 三项稳健性、收敛检查（literal 与 clarified）、未收敛模型的比较记为不确定、方向规则与结论、冻结清单的 cluster 列与 session 编号检查 |
-| `CHANGES_v2.md` | v2 的每处改动对应注册里的哪一条，以及注册文本没写死、在读数据前定下的实现细节（英文，可上传 OSF） |
-| `templates/` | data_access.md 模板、冻结清单注册的 Summary 模板、deviations.csv 表头、payoffs.csv 表头 |
+| Tag | Commit | What it is |
+| --- | --- | --- |
+| `aim1-prereg-v1` | `bc06928` | Version cited in the main registration |
+| `aim1-postreg-v2` | `11579a0` | Version cited in the frozen-list registration. Implements registered steps v1 lacked (missing-data rules, H1 robustness checks, convergence procedure, direction rule, conclusion); no hypothesis, model, threshold or decision rule changed. See [`CHANGES_v2.md`](CHANGES_v2.md) |
+| `aim1-explore-v3` | `752adc5` | Adds the exploratory scripts, written after the confirmatory results were known |
 
-全部 25 项测试应通过：`python -m pytest -q aim1/tests`（约 20 秒）。
+The confirmatory results come from `aim1-postreg-v2`. Later commits change documentation and add exploratory code only.
 
-## 先在模拟数据上试跑（约 2 分钟）
+## Results in brief
+
+96 sessions from 14 papers, 1,506 participants, 35,578 first-round choices, 75 independent sequences of match lengths.
+
+- **H3 (confirmatory):** the prediction cache fitted better than all six competitor specifications (z = 2.19 to 2.98, threshold 1.645, clustered by length sequence). Registered verdict for H3: support.
+- **H1 (estimate):** after a partner who never cooperated, each extra round of the previous match was followed by 0.80 percentage points more first-round cooperation (95% CI [0.54, 1.05]).
+- **Robustness:** refitting without the participant random intercept (check 5) reversed the comparison with both FKR reinforcement models and the aspiration model. Under the registered direction rule the **overall conclusion is inconclusive**.
+- Exploratory and post hoc analyses (labelled as such) are reported in the manuscript.
+
+## Data
+
+The data are not redistributed. Download them from openICPSR (free account):
+
+- Fudenberg & Karreskog Rehbinder (2024) replication package, https://doi.org/10.3886/E182668V1 (file `one_step_ahead_data.csv`)
+- Dal Bó & Fréchette (2019) replication package, https://doi.org/10.3886/E231421V1 (file `dat_strat_oac.dta`; design columns only)
+
+Put them under `data/raw/aim1/`. `data/raw/` and all output folders are git-ignored.
+
+## Setup and tests
+
+Run everything from the repository root.
+
+```bash
+pip install -r requirements.txt
+python -m pytest -q aim1/tests
+```
+
+`explore_hb.py` also needs `pip install numpyro jax arviz`.
+
+## Try the pipeline on simulated data (about 2 minutes)
 
 ```bash
 python aim1/make_mock_rounds.py out_mock/rounds.csv --gen prediction_cache
@@ -36,24 +58,61 @@ python aim1/run_aim1.py robust   --out out_mock --nodes-check --by-paper --cv --
 python aim1/run_aim1.py conclude --out out_mock
 ```
 
-试跑时 `--starts 3 --nodes 15` 只为省时间；若收敛检查不过，程序会按注册的办法升级到 50 个起点、60 个节点，试跑会慢一些。正式分析不加这两个参数，用 `registered_rules.json` 里的注册值。
+`--starts 3 --nodes 15` only saves time here. The real analysis uses the registered values in `registered_rules.json`.
 
-## 正式数据（顺序不能变）
+## Reproduce the registered analysis
+
+The order matters: stage 1 reads design columns only; the choice columns are read only after the inclusion list is frozen.
 
 ```bash
-# 阶段 1：只读设计列，不读 c、opp_c
-python aim1/run_aim1.py fkr-structure --fkr data/raw/one_step_ahead_data.csv \
-       --dbf2019 data/raw/dat_strat_oac.dta --out out
-# 按原文核对 out/inclusion_draft.csv，另存为 out/inclusion_frozen.csv，
-# 在 OSF 另做一份注册冻结它（手册第 5 步），之后才进入阶段 2
-python aim1/run_aim1.py fkr-convert --fkr data/raw/one_step_ahead_data.csv \
-       --frozen out/inclusion_frozen.csv --out out [--payoffs data/payoffs.csv]
+# Stage 1: design columns only (no c, opp_c)
+python aim1/run_aim1.py fkr-structure --fkr data/raw/aim1/one_step_ahead_data.csv \
+       --dbf2019 data/raw/aim1/dat_strat_oac.dta --out out
+# The draft out/inclusion_draft.csv was checked against the original papers and saved as
+# out/inclusion_frozen.csv, which was registered at https://osf.io/3dcvy
+# (SHA-256 28a423073e5f98fdffdbf9496e0fad09edf352700a8ebdaf6ae91d26939ac4a0).
+
+# Stage 2: choices, for the frozen sessions only
+python aim1/run_aim1.py fkr-convert --fkr data/raw/aim1/one_step_ahead_data.csv \
+       --frozen out/inclusion_frozen.csv --out out
 python aim1/run_aim1.py prep     --rounds out/rounds.csv --out out --exclude-papers DF2011
 python aim1/run_aim1.py h1       --out out
 python aim1/run_aim1.py fit      --out out
 python aim1/run_aim1.py h3       --out out
 python aim1/run_aim1.py robust   --out out --nodes-check --by-paper --cv --pooled
-python aim1/run_aim1.py conclude --out out
+python aim1/run_aim1.py conclude --out out        # writes out/conclusion.json
 ```
 
-冻结清单可选一列 `cluster`：某篇论文的局长是逐对抽取、无法识别局长序列时，在该论文各 session 填 `session`（注册的 Missing data 规则 3）。`--payoffs` 只在包里的收益是标准化的（r = 1、p = 0）时需要：每个 paper_treat 一行，写原文的 R、T、S、P。
+## Exploratory analyses
+
+| Command | Registered? | What it does |
+| --- | --- | --- |
+| `run_aim1.py ppc --out out --sims 100` | Registered exploratory | Simulates each fitted model on the observed design and recomputes H1/H2 |
+| `run_aim1.py explore --out out` | Registered exploratory (H4) | Prediction cache with a decreasing learning rate |
+| `prep` without `--exclude-papers`, then `h1`, `fit`, `h3` into a separate folder | Registered exploratory | Pooled analysis including the Dal Bó & Fréchette (2011) sessions |
+| `explore_aspiration_update.py --out out` | Registered exploratory | Aspiration level updated after each match (Karandikar et al., 1998) |
+| `explore_hb.py --out out --parts recovery`, then `--parts fit` | Registered exploratory | Hierarchical Bayesian models with participant-level learning rates; parameter recovery first |
+| `explore_hb.py ... --pop-rates kappa` | Deviation (sensitivity) | Belief rate κ at the population level, because the registered version did not converge |
+| `explore_contrib.py --out out` | Post hoc | Decomposition of each comparison by paper and by length sequence |
+| `explore_more.py --out out` | Post hoc | Fitted parameters; refits without Proto et al. (2019); a separate weight on the learned horizon |
+| `pack_for_manuscript.py --out out` | Utility | Collects aggregate results (no choice data) into one zip |
+
+Post hoc analyses were not registered and cannot change the registered conclusion.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `run_aim1.py` | Command-line entry point, one subcommand per step |
+| `registered_rules.json` | Constants copied from the registration (starts, quadrature nodes, convergence checks, N_min, thresholds) |
+| `fkr_package.py` | Two-stage reading of the FKR package; matching to the DBF (2019) package |
+| `aim1_tools.py` | Data rules, length sequences, fitting and convergence, H1/H3, robustness, conclusion, simulation |
+| `h3_recovery.py` | The seven models, the likelihood with a participant random intercept, the H3 statistic, pre-registration power simulations |
+| `make_mock_rounds.py` | Simulated round-level data |
+| `CHANGES_v2.md` | Each v2 change mapped to the registered text |
+| `templates/` | Templates used when preparing the registrations |
+| `tests/` | Model properties, the FKR worked example, two-stage reading, registered rules |
+
+## Use of AI tools
+
+The code in this folder was drafted with an AI assistant (Claude, Anthropic) and tested by the author on simulated data before any data were read, as stated in the registration. The author checked the analyses and results and is responsible for them.

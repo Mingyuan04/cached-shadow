@@ -1,6 +1,6 @@
 {
   "_about": "Constants copied from the OSF registration of Aim 1. Change a value only to match the registered text; any other change is a deviation and goes into deviations.csv.",
-  "registration": "fill in before committing: URL or DOI of the main registration",
+  "registration": "https://osf.io/svm78 (main); https://osf.io/3dcvy (frozen list and convergence clarification)",
 
   "_h3": "Inference criteria: one-sided 5% per comparison.",
   "h3_z_critical": 1.645,

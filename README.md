@@ -6,6 +6,15 @@ In indefinitely repeated prisoner's dilemma experiments, people are told how lik
 
 The data are from Dal Bó & Fréchette (2011): 266 participants, 18 sessions, 13,888 first-round choices.
 
+## Two studies in this repository
+
+| Study | Branch | Where | Status |
+| --- | --- | --- | --- |
+| Is the shadow of the future cached as value or as prediction? (Dal Bó & Fréchette, 2011 data) | `main` | `src/`, `tests/` | Submitted to *Computational Brain & Behavior*; preregistration https://osf.io/bqge5; code archived at https://doi.org/10.5281/zenodo.23690470 |
+| Aim 1: preregistered test of the prediction cache in the meta-data of 14 other experiments | `aim1` | `aim1/`, `aim1_preregistration/` | Preregistered (https://osf.io/svm78 and https://osf.io/3dcvy); manuscript in preparation. See [`aim1/README.md`](aim1/README.md) |
+
+The rest of this page describes the first study. Aim 1 has its own README.
+
 ## What I found
 
 - After partners who never cooperated, each extra round in the previous match went with 0.55 percentage points more first-round cooperation in the next one (95% CI 0.18 to 0.96, session bootstrap). After partners who cooperated first, the slope was 0.24 (-0.23 to 0.70).
@@ -56,7 +65,7 @@ The cross-validation run takes about half an hour.
 
 ## Notes
 
-During the implementation of this repository, large language models were used as coding assistants to help translate the author-designed mathematical models and analysis pipelines into Python code, as well as to draft unit tests and code scaffolding. All model architectures, mathematical formulations, algorithms, and analytical results were conceived, thoroughly audited, modified, and validated by the author(s).
+I used Claude (Anthropic) while building this. For the first study it scaffolded much of the analysis code and wrote `src/extensions.py` and `src/robustness.py`; I wrote the three models in `src/models.py`, ran all the analyses and checked the results. For Aim 1 it drafted the code in `aim1/`, which I tested on simulated data before any data were read, as stated in the registration. The papers' transparency sections say the same.
 
 The code is MIT licensed. The data belong to Dal Bó & Fréchette and are cited below.
 

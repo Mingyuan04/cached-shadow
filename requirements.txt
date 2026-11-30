@@ -4,3 +4,7 @@ scipy
 matplotlib
 pyreadr   # only for the stratEst code-test subset
 pytest
+# optional, only for aim1/explore_hb.py:
+# numpyro
+# jax
+# arviz
