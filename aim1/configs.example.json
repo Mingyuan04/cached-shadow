@@ -1,0 +1,21 @@
+[
+  {
+    "_how_to": "One entry per paper (or per treatment, if T, S, P differ across treatments and are not columns of the file). Keys as in data/df2011_config.example.json; run `python -m src.prep --inspect FILE` to see the column names. Paper codes must match the inclusion table.",
+    "paper": "DalBo2005",
+    "path": "data/raw/REPLACE_dalbo2005_file.dta",
+    "colmap": {"session": "session", "subject": "subject", "supergame": "match", "round": "round",
+               "coop": "coop", "ocoop": "partner_coop", "treatment": "treatment"},
+    "constants": {"T": 0, "S": 0, "P": 0},
+    "treatment_params": {"REPLACE_CODE": {"delta": 0.75, "R": 0}},
+    "coop_values": {"1": 1, "0": 0}
+  },
+  {
+    "_how_to": "A combined file with a study column: split_by loads each study separately; keep drops rows (e.g. DF2011, which is not confirmatory, or excluded treatments).",
+    "split_by": "REPLACE_study_column",
+    "keep": {"REPLACE_study_column": ["REPLACE_study_a", "REPLACE_study_b"]},
+    "path": "data/raw/REPLACE_meta_file.csv",
+    "colmap": {"session": "session", "id": "subject", "supergame": "match", "period": "round",
+               "coop": "coop", "ocoop": "partner_coop", "delta": "delta", "r": "R"},
+    "constants": {"T": 0, "S": 0, "P": 0}
+  }
+]
