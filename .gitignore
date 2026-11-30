@@ -10,3 +10,6 @@ data/df2011_config.json
 
 out/
 out_*/
+*.zip
+.DS_Store
+out_pooled2011/
