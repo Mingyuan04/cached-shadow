@@ -1,0 +1,162 @@
+session,paper,paper_code,role,include,last_inter,cluster,reason,check_before_freezing,treatments_in_session,deltas_in_session,n_subjects,n_supergames
+1,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,37.0,,phase 1 = supergames up to 37 (DBF package session 0.0/1.0/90721.1/1.0),,4,0.5,18,37
+2,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,35.0,,phase 1 = supergames up to 35 (DBF package session 0.0/1.0/90721.2/2.0),,4,0.5,16,35
+3,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,24.0,,phase 1 = supergames up to 24 (DBF package session 0.0/1.0/91208.2/3.0),,4,0.5,16,24
+4,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,25.0,,phase 1 = supergames up to 25 (DBF package session 0.0/2.0/90722.2/1.0),,5,0.5,16,25
+5,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,46.0,,phase 1 = supergames up to 46 (DBF package session 0.0/2.0/90924.1/2.0),,5,0.5,18,46
+6,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,28.0,,phase 1 = supergames up to 28 (DBF package session 0.0/2.0/91208.1/3.0),,5,0.5,22,28
+7,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,5,0.5,18,19
+8,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,5,0.5,18,33
+9,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,5,0.5,14,29
+10,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,37.0,,phase 1 = supergames up to 37 (DBF package session 0.0/2.0/121212.1/1.0),,5,0.5,18,37
+11,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,37.0,,phase 1 = supergames up to 37 (DBF package session 0.0/2.0/130206.1/2.0),,5,0.5,16,37
+12,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/1.0/22206.2/3.0 with original = 1 (DF2011),,6,0.5,16,58
+13,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/1.0/72005.1/1.0 with original = 1 (DF2011),,6,0.5,16,69
+14,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/1.0/72505.3/2.0 with original = 1 (DF2011),,6,0.5,12,71
+15,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,,,7,0.5,20,72
+16,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,,,7,0.5,14,72
+17,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,,,7,0.5,16,71
+18,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/2.0/21706.2/3.0 with original = 1 (DF2011),,8,0.5,18,77
+19,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/2.0/72105.0/1.0 with original = 1 (DF2011),,8,0.5,14,72
+20,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/2.0/72505.1/2.0 with original = 1 (DF2011),,8,0.5,14,68
+21,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,9,0.5,20,11
+22,"Dreber, Rand, Fudenberg, Nowak 2008",Dreber2008,confirmatory,1,,,,,10,0.75,28,21
+23,"Dreber, Rand, Fudenberg, Nowak 2008",Dreber2008,confirmatory,1,,,,,11,0.75,22,27
+24,Kagel and Schley 2013,Kagel2013,confirmatory,1,,,,,12,0.75,20,33
+25,Kagel and Schley 2013,Kagel2013,confirmatory,1,,,,,12,0.75,18,33
+26,Kagel and Schley 2013,Kagel2013,confirmatory,1,,,,,12,0.75,20,24
+27,Kagel and Schley 2013,Kagel2013,confirmatory,1,,,,,12,0.75,16,39
+28,Kagel and Schley 2013,Kagel2013,confirmatory,1,,,,,12,0.75,20,24
+29,Kagel and Schley 2013,Kagel2013,confirmatory,1,,,,,12,0.75,20,27
+30,"Sherstyuk, Tarui, Saijo 2013",Sherstyuk2013,confirmatory,1,,,,,13,0.75,14,29
+31,"Sherstyuk, Tarui, Saijo 2013",Sherstyuk2013,confirmatory,1,,,,,13,0.75,14,24
+32,"Sherstyuk, Tarui, Saijo 2013",Sherstyuk2013,confirmatory,1,,,,,13,0.75,14,27
+33,"Sherstyuk, Tarui, Saijo 2013",Sherstyuk2013,confirmatory,1,,,,,13,0.75,14,25
+34,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,14,0.75,20,11
+35,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,15,0.75,20,11
+36,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,16,0.75,20,11
+37,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,17,0.75,20,11
+38,Dal Bo 2005,DalBo2005,confirmatory,1,,,,,18,0.75,42,7
+39,Dal Bo 2005,DalBo2005,confirmatory,1,,,,,19,0.75,60,10
+40,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,16.0,,phase 1 = supergames up to 16 (DBF package session 0.0/3.0/90721.3/1.0),,20,0.75,14,16
+41,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,25.0,,phase 1 = supergames up to 25 (DBF package session 0.0/3.0/90722.1/2.0),,20,0.75,16,25
+42,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,17.0,,phase 1 = supergames up to 17 (DBF package session 0.0/3.0/91207.2/3.0),,20,0.75,14,17
+43,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,20,0.75,16,13
+44,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,20,0.75,12,19
+45,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,20,0.75,14,18
+46,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,15.0,,phase 1 = supergames up to 15 (DBF package session 0.0/3.0/121218.1/1.0),,20,0.75,12,15
+47,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,22.0,,phase 1 = supergames up to 22 (DBF package session 0.0/3.0/130205.1/2.0),,20,0.75,16,22
+48,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,21,0.75,22,16
+49,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,21,0.75,22,15
+50,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,14.0,,phase 1 = supergames up to 14 (DBF package session 0.0/4.0/91207.1/1.0),,21,0.75,18,14
+51,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,24.0,,phase 1 = supergames up to 24 (DBF package session 0.0/4.0/100224.1/2.0),,21,0.75,12,24
+52,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,23.0,,phase 1 = supergames up to 23 (DBF package session 0.0/4.0/100224.2/3.0),,21,0.75,16,23
+53,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,21,0.75,14,17
+54,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,21,0.75,16,19
+55,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,21,0.75,14,22
+56,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,21.0,,phase 1 = supergames up to 21 (DBF package session 0.0/4.0/121214.1/1.0),,21,0.75,16,21
+57,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,10.0,,phase 1 = supergames up to 10 (DBF package session 0.0/4.0/130201.1/2.0),,21,0.75,14,10
+58,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/3.0/22206.1/3.0 with original = 1 (DF2011),,22,0.75,14,27
+59,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/3.0/81205.2/1.0 with original = 1 (DF2011),,22,0.75,14,29
+60,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/3.0/120205.2/2.0 with original = 1 (DF2011),,22,0.75,16,33
+61,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,,,23,0.75,12,23
+62,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,,,23,0.75,12,34
+63,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,,,23,0.75,14,47
+64,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/4.0/21506.1/3.0 with original = 1 (DF2011),,24,0.75,16,32
+65,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/4.0/81205.1/1.0 with original = 1 (DF2011),,24,0.75,16,35
+66,Dal Bo and Frechette 2011a,DF2011,pooled_only,1,,,matched DBF package session 1.0/4.0/81805.1/2.0 with original = 1 (DF2011),,24,0.75,12,29
+67,Frechette and Yuksel 2014,Frechette2014,confirmatory,1,,,"Frechette & Yuksel 2017 EE, RT treatment (Table 3: 12/18/20 = 50 subjects); FKR holds matches 1-12 only (Table 1a payoffs), part 2 absent; DBF2018 Table 3 lists 60",,25,0.75,20,12
+68,Frechette and Yuksel 2014,Frechette2014,confirmatory,1,,,"Frechette & Yuksel 2017 EE, RT treatment (Table 3: 12/18/20 = 50 subjects); FKR holds matches 1-12 only (Table 1a payoffs), part 2 absent; DBF2018 Table 3 lists 60",,25,0.75,12,12
+69,Frechette and Yuksel 2014,Frechette2014,confirmatory,1,,,"Frechette & Yuksel 2017 EE, RT treatment (Table 3: 12/18/20 = 50 subjects); FKR holds matches 1-12 only (Table 1a payoffs), part 2 absent; DBF2018 Table 3 lists 60",,25,0.75,18,12
+70,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,26,0.75,20,11
+71,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,26,0.75,20,11
+72,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,27,0.75,20,11
+73,Bruttel and Kamecke 2012,Bruttel2012,confirmatory,1,,,,,28,0.8,12,20
+74,Bruttel and Kamecke 2012,Bruttel2012,confirmatory,1,,,,,28,0.8,12,20
+75,Bruttel and Kamecke 2012,Bruttel2012,confirmatory,1,,,,,28,0.8,12,20
+76,"Fudenberg, Rand, Dreber 2012",Fudenberg2012,confirmatory,1,,,,,29,0.875,18,9
+77,"Fudenberg, Rand, Dreber 2012",Fudenberg2012,confirmatory,1,,,,,29,0.875,18,9
+78,"Fudenberg, Rand, Dreber 2012",Fudenberg2012,confirmatory,1,,,,,29,0.875,12,6
+79,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,30,0.875,20,8
+80,"Blonski, Ockenfels, and Spagnolo 2011",Blonski2011,confirmatory,1,,,,,31,0.875,20,8
+81,Duffy and Ochs 2009,Duffy2009,confirmatory,1,,,,,32,0.9,14,11
+82,Duffy and Ochs 2009,Duffy2009,confirmatory,1,,,,,32,0.9,14,11
+83,Duffy and Ochs 2009,Duffy2009,confirmatory,1,,,,,32,0.9,14,6
+84,Duffy and Ochs 2009,Duffy2009,confirmatory,1,,,,,32,0.9,6,10
+85,Duffy and Ochs 2009,Duffy2009,confirmatory,1,,,,,32,0.9,6,9
+86,Duffy and Ochs 2009,Duffy2009,confirmatory,1,,,,,32,0.9,6,13
+87,Duffy and Ochs 2009,Duffy2009,confirmatory,1,,,,,32,0.9,14,13
+88,Duffy and Ochs 2009,Duffy2009,confirmatory,1,,,,,32,0.9,14,10
+89,Duffy and Ochs 2009,Duffy2009,confirmatory,1,,,,,32,0.9,14,11
+90,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,5.0,,phase 1 = supergames up to 5 (DBF package session 0.0/5.0/100223.1/1.0),,33,0.9,18,5
+91,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,8.0,,phase 1 = supergames up to 8 (DBF package session 0.0/5.0/100304.1/2.0),,33,0.9,18,8
+92,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,12.0,,phase 1 = supergames up to 12 (DBF package session 0.0/5.0/100308.1/3.0),,33,0.9,14,12
+93,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,33,0.9,20,6
+94,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,33,0.9,12,9
+95,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,33,0.9,14,9
+96,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,6.0,,phase 1 = supergames up to 6 (DBF package session 0.0/5.0/121219.1/1.0),,33,0.9,14,6
+97,Dal Bo and Frechette 2015,DalBo2015,confirmatory,1,12.0,,phase 1 = supergames up to 12 (DBF package session 0.0/5.0/130204.1/2.0),,33,0.9,20,12
+98,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,33,0.9,22,18
+99,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,33,0.9,16,21
+100,Aoyagi and Frechette 2009,Aoyagi2009,confirmatory,1,,,,,34,0.9,24,8
+101,Aoyagi and Frechette 2009,Aoyagi2009,confirmatory,1,,,,,34,0.9,14,10
+102,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,35,0.95,20,7
+103,Dal Bo and Frechette 2015,DalBo2015,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,35,0.95,16,5
+104,"Proto, Rustichini, and Sofianos 2019",Proto2019,confirmatory,1,,,"Proto et al. 2019 JPE, PD Combined treatment (App. D.2 item 6, D.6; Table A.7 n = 10,12,12,12,16,16,16,16); delta 0.75, payoffs 48/12/50/25, random rematching within session",,100000,0.75,10,60
+105,"Proto, Rustichini, and Sofianos 2019",Proto2019,confirmatory,1,,,"Proto et al. 2019 JPE, PD Combined treatment (App. D.2 item 6, D.6; Table A.7 n = 10,12,12,12,16,16,16,16); delta 0.75, payoffs 48/12/50/25, random rematching within session",,100000,0.75,12,64
+106,"Proto, Rustichini, and Sofianos 2019",Proto2019,confirmatory,1,,,"Proto et al. 2019 JPE, PD Combined treatment (App. D.2 item 6, D.6; Table A.7 n = 10,12,12,12,16,16,16,16); delta 0.75, payoffs 48/12/50/25, random rematching within session",,100000,0.75,12,57
+107,"Proto, Rustichini, and Sofianos 2019",Proto2019,confirmatory,1,,,"Proto et al. 2019 JPE, PD Combined treatment (App. D.2 item 6, D.6; Table A.7 n = 10,12,12,12,16,16,16,16); delta 0.75, payoffs 48/12/50/25, random rematching within session",,100000,0.75,12,65
+108,"Proto, Rustichini, and Sofianos 2019",Proto2019,confirmatory,1,,,"Proto et al. 2019 JPE, PD Combined treatment (App. D.2 item 6, D.6; Table A.7 n = 10,12,12,12,16,16,16,16); delta 0.75, payoffs 48/12/50/25, random rematching within session",,100000,0.75,16,40
+109,"Proto, Rustichini, and Sofianos 2019",Proto2019,confirmatory,1,,,"Proto et al. 2019 JPE, PD Combined treatment (App. D.2 item 6, D.6; Table A.7 n = 10,12,12,12,16,16,16,16); delta 0.75, payoffs 48/12/50/25, random rematching within session",,100000,0.75,16,32
+110,"Proto, Rustichini, and Sofianos 2019",Proto2019,confirmatory,1,,,"Proto et al. 2019 JPE, PD Combined treatment (App. D.2 item 6, D.6; Table A.7 n = 10,12,12,12,16,16,16,16); delta 0.75, payoffs 48/12/50/25, random rematching within session",,100000,0.75,16,55
+111,"Proto, Rustichini, and Sofianos 2019",Proto2019,confirmatory,1,,,"Proto et al. 2019 JPE, PD Combined treatment (App. D.2 item 6, D.6; Table A.7 n = 10,12,12,12,16,16,16,16); delta 0.75, payoffs 48/12/50/25, random rematching within session",,100000,0.75,16,64
+112,Honhon and Hyndman 2020,Honhon2020,confirmatory,1,,,"Honhon & Hyndman 2020 MS, IBA no-reputation baseline (Table 1: 3 x 16 subjects; 88/98/87 periods = FKR round totals); delta 0.9, payoffs 40/12/50/25",,200000,0.9,16,12
+113,Honhon and Hyndman 2020,Honhon2020,confirmatory,1,,,"Honhon & Hyndman 2020 MS, IBA no-reputation baseline (Table 1: 3 x 16 subjects; 88/98/87 periods = FKR round totals); delta 0.9, payoffs 40/12/50/25",,200000,0.9,16,4
+114,Honhon and Hyndman 2020,Honhon2020,confirmatory,1,,,"Honhon & Hyndman 2020 MS, IBA no-reputation baseline (Table 1: 3 x 16 subjects; 88/98/87 periods = FKR round totals); delta 0.9, payoffs 40/12/50/25",,200000,0.9,16,7
+115,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,37.0,,phase 1 = supergames up to 37 (DBF package session 0.0/1.0/90721.1/1.0) ; duplicate of session 1 (37 supergames agree),,400000,0.5,18,37
+116,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,35.0,,phase 1 = supergames up to 35 (DBF package session 0.0/1.0/90721.2/2.0) ; duplicate of session 2 (35 supergames agree),,400000,0.5,16,35
+117,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,24.0,,phase 1 = supergames up to 24 (DBF package session 0.0/1.0/91208.2/3.0) ; duplicate of session 3 (24 supergames agree),,400000,0.5,16,24
+118,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,500000,0.5,34,37
+119,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,500000,0.5,34,46
+120,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,28.0,,phase 1 = supergames up to 28 (DBF package session 0.0/2.0/91208.1/3.0) ; duplicate of session 6 (28 supergames agree),,500000,0.5,22,28
+121,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,600000,0.75,26,16
+122,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,600000,0.75,32,25
+123,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,17.0,,phase 1 = supergames up to 17 (DBF package session 0.0/3.0/91207.2/3.0) ; duplicate of session 42 (17 supergames agree),,600000,0.75,14,17
+124,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,700000,0.75,34,21
+125,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,700000,0.75,26,24
+126,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,23.0,,phase 1 = supergames up to 23 (DBF package session 0.0/4.0/100224.2/3.0) ; duplicate of session 52 (23 supergames agree),,700000,0.75,16,23
+127,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,800000,0.9,32,6
+128,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,,,"DBF strategy-choice session without a unique match in the DBF package: phase 1 unknown, excluded",,800000,0.9,38,12
+129,Dal Bo and Frechette. 2019,DalBo2019,confirmatory,0,12.0,,phase 1 = supergames up to 12 (DBF package session 0.0/5.0/100308.1/3.0) ; duplicate of session 92 (12 supergames agree),,800000,0.9,14,12
+130,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,900000,0.875,12,6
+131,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,900000,0.875,12,6
+132,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,900000,0.875,12,6
+133,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,900000,0.875,12,6
+134,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,900000,0.875,12,6
+135,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,900000,0.875,12,6
+136,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,900000,0.875,12,6
+137,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,1000000,0.125,12,21
+138,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,1000000,0.125,12,21
+139,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,1000000,0.125,12,21
+140,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,1000000,0.125,12,21
+141,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,1000000,0.125,12,21
+142,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,1000000,0.125,12,21
+143,"Arechar, Kouchaki, and Rand 2018",Arechar2018,confirmatory,0,,,"Arechar et al. 2018 Games: every subject played both delta blocks (Sec. 3.1-3.2, Table 2); FKR keeps one block per subject and design columns cannot show whether it is the first; registered first-block rule cannot be verified",,1000000,0.125,12,21
+144,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1100000,0.5,10,50
+145,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1100000,0.5,10,50
+146,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1100000,0.5,10,50
+147,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1200000,0.5,10,50
+148,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1200000,0.5,10,50
+149,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1200000,0.5,10,50
+150,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1300000,0.5,10,50
+151,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1300000,0.5,10,50
+152,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1300000,0.5,10,50
+153,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1400000,0.75,10,50
+154,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1400000,0.75,10,50
+155,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1400000,0.75,10,50
+156,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1500000,0.75,10,50
+157,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1500000,0.75,10,50
+158,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1500000,0.75,10,50
+159,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1600000,0.75,10,50
+160,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1600000,0.75,10,50
+161,Ghidoni and Suetens 2021,Ghidoni2021,confirmatory,1,,,"Ghidoni & Suetens 2022 AEJ Micro, Sim treatments (Table 2: 3 groups of 10 per cell, 50 games); FKR session = matching group; groups of one lab session share a length sequence and are clustered by it (default)",,1600000,0.75,10,50

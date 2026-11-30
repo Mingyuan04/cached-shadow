@@ -71,6 +71,7 @@ python aim1/run_aim1.py fkr-structure --fkr data/raw/aim1/one_step_ahead_data.cs
 # The draft out/inclusion_draft.csv was checked against the original papers and saved as
 # out/inclusion_frozen.csv, which was registered at https://osf.io/3dcvy
 # (SHA-256 28a423073e5f98fdffdbf9496e0fad09edf352700a8ebdaf6ae91d26939ac4a0).
+# A copy is in aim1_preregistration/inclusion_frozen.csv; copy it to out/ to run stage 2.
 
 # Stage 2: choices, for the frozen sessions only
 python aim1/run_aim1.py fkr-convert --fkr data/raw/aim1/one_step_ahead_data.csv \

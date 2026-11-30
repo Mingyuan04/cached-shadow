@@ -1,0 +1,40 @@
+{
+  "stage": "1 (structure only)",
+  "file": "/Users/Mingyuan/Downloads/cached-shadow/data/raw/aim1/one_step_ahead_data.csv",
+  "sha256": "c43e84dfad74782242914a4cebe406ee6fec0514eab562fd762fb96480020785",
+  "columns_read": [
+    "paper",
+    "treatment",
+    "paper_treat",
+    "session",
+    "id",
+    "inter",
+    "round",
+    "delta",
+    "g",
+    "l",
+    "r",
+    "s",
+    "t",
+    "p"
+  ],
+  "dbf_file": "/Users/Mingyuan/Downloads/cached-shadow/data/raw/aim1/dat_strat_oac.dta",
+  "dbf_sha256": "79b0dc99cd9cb8bbea06503ce0cb966a700d48277edb7207936e66f3e025822c",
+  "dbf_columns_read": [
+    "treatment",
+    "date",
+    "session",
+    "id",
+    "delta",
+    "match",
+    "round",
+    "phase",
+    "original"
+  ],
+  "rows": 232298,
+  "papers": 17,
+  "sessions": 161,
+  "independent_sequences": 113,
+  "written": "2026-11-30T12:30:04",
+  "note": "choices (c, opp_c) and every column derived from them were not read"
+}
